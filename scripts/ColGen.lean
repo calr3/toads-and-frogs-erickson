@@ -1,6 +1,7 @@
 module
 
 public import Cgt.Col.Check
+meta import Cgt.Col.Check  -- so that `lean --run` has the compiled code of the imported definitions
 public import Std.Data.HashSet
 
 @[expose] public section

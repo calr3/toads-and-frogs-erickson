@@ -3,8 +3,9 @@
 
 Each file gets the `module` header, its imports become `public import`, and the rest of the file is
 wrapped in `@[expose] public section`, so that every declaration stays visible to importing modules
-with its definition body unfolded, as before the module system. Generators call `modularize` on the
-text they write.
+with its definition body unfolded, as before the module system. A file that calls `native_decide`
+also gets `meta import` of each import, so that the compiled code it evaluates is available.
+Generators call `modularize` on the text they write.
 
 Usage: python3 scripts/port_module.py FILE.lean ...
 """
@@ -12,11 +13,27 @@ import re
 import sys
 
 IMPORT = re.compile(r'(?:public |meta |private )*import\s+\S+\s*$')
+NATIVE = re.compile(r'^\s*(?:.*:= by )?native_decide\b', re.M)
+
+
+def add_meta_imports(text: str) -> str:
+    """After each `public import X`, add `meta import X` if the file calls `native_decide`."""
+    if not NATIVE.search(text):
+        return text
+    lines = text.split('\n')
+    have = {l.split()[-1] for l in lines if l.startswith('meta import ')}
+    out = []
+    for line in lines:
+        out.append(line)
+        m = re.match(r'public import (\S+)\s*$', line)
+        if m and m.group(1) not in have:
+            out.append(f'meta import {m.group(1)}')
+    return '\n'.join(out)
 
 
 def modularize(text: str) -> str:
     if re.match(r'\s*module\b', text):
-        return text
+        return add_meta_imports(text)
     lines = text.split('\n')
     out = ['module', '']
     i = 0
@@ -34,7 +51,7 @@ def modularize(text: str) -> str:
         out.append('')
     out += ['@[expose] public section', '']
     out += lines[i:]
-    return '\n'.join(out)
+    return add_meta_imports('\n'.join(out))
 
 
 def write_lean(path: str, text: str) -> None:

@@ -1,7 +1,9 @@
 module
 
 public import Cgt.Col.B4SData
+meta import Cgt.Col.B4SData
 public import Cgt.Col.SoundStar
+meta import Cgt.Col.SoundStar
 
 @[expose] public section
 

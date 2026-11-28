@@ -1,6 +1,7 @@
 module
 
 public import Cgt.Col.B4Data
+meta import Cgt.Col.B4Data
 
 @[expose] public section
 

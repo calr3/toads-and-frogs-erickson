@@ -1,6 +1,7 @@
 module
 
 public import Cgt.Tab.V612Data
+meta import Cgt.Tab.V612Data
 
 @[expose] public section
 

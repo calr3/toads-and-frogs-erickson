@@ -1,22 +1,39 @@
 module
 
 public import Cgt.Tab.V612CheckN0
+meta import Cgt.Tab.V612CheckN0
 public import Cgt.Tab.V612CheckN1
+meta import Cgt.Tab.V612CheckN1
 public import Cgt.Tab.V612CheckN2
+meta import Cgt.Tab.V612CheckN2
 public import Cgt.Tab.V612CheckN3
+meta import Cgt.Tab.V612CheckN3
 public import Cgt.Tab.V612CheckN4
+meta import Cgt.Tab.V612CheckN4
 public import Cgt.Tab.V612CheckN5
+meta import Cgt.Tab.V612CheckN5
 public import Cgt.Tab.V612CheckN6
+meta import Cgt.Tab.V612CheckN6
 public import Cgt.Tab.V612CheckN7
+meta import Cgt.Tab.V612CheckN7
 public import Cgt.Tab.V612CheckN8
+meta import Cgt.Tab.V612CheckN8
 public import Cgt.Tab.V612CheckN9
+meta import Cgt.Tab.V612CheckN9
 public import Cgt.Tab.V612CheckN10
+meta import Cgt.Tab.V612CheckN10
 public import Cgt.Tab.V612CheckN11
+meta import Cgt.Tab.V612CheckN11
 public import Cgt.Tab.V612CheckN12
+meta import Cgt.Tab.V612CheckN12
 public import Cgt.Tab.V612CheckN13
+meta import Cgt.Tab.V612CheckN13
 public import Cgt.Tab.V612CheckN14
+meta import Cgt.Tab.V612CheckN14
 public import Cgt.Tab.V612CheckN15
+meta import Cgt.Tab.V612CheckN15
 public import Cgt.Tab.V612CheckS0
+meta import Cgt.Tab.V612CheckS0
 
 @[expose] public section
 

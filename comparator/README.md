@@ -52,8 +52,42 @@ lake comparator --config comparator.json
 After changing `Cgt/Statement.lean`, regenerate the challenge with
 `python3 scripts/gen_challenge.py`.
 
+To judge the solution as the Palomar registry does, run `./scripts/verify-comparator.sh` (from the
+[Palomar template](https://github.com/PalomarRegistry/PalomarTemplate), adapted to a project
+without Mathlib). It builds `Challenge` and `Solution` and runs `lake comparator` with the
+toolchain's bundled independent kernels, NanoDa and con-ron, as well as Lean's own.
+
+## Palomar
+
+The repository is laid out for submission to the [Palomar](https://submit.palomar-registry.org/)
+registry of machine-checked proofs: `Challenge.lean`, `Solution.lean`, `comparator.json` and
+`formalization.yaml` at the root; every Lean file in the module system and at most 10,000 lines
+(`python3 scripts/check-lean-sources.py`); metadata checked by
+`ruby scripts/validate-formalization.rb`. Palomar records a commit by its full SHA.
+
+In the module system the proof of a `theorem` is elaborated privately, and the auxiliary lemmas of
+tactics such as `omega` get names containing the module name, which would make `Challenge.lean`
+differ from `Cgt/Statement.lean`. The lemmas that the definitions use are therefore `def`s, with
+`backward.proofsInPublic` (see the comment in `Cgt/Statement.lean`).
+
 ## Status
 
+`./scripts/verify-comparator.sh` on 2026-11-28, after the port to the module system (Lean
+`v4.36.0-rc2`, `bwrap` 0.9.0, 4 cores, 15 GB of memory, 46 minutes in all):
+
+```
+con-ron kernel rejected the solution
+nanoda kernel accepts the solution
+Lean default kernel accepts the solution
+error: con-ron exited with 137
+```
+
+Comparator found the statements identical and the axioms permitted; the Lean kernel and NanoDa
+accept the replay. con-ron was killed by the out-of-memory killer at 13.6 GB (exit 137; the kernel
+log records it), and its "rejected" line reports that crash, with no reason given. It remains to be
+run on a machine with more memory.
+
+Before the port:
 `lake comparator --config comparator.json` accepted all five theorems on 2026-11-24, on the
 tree of the commit that added `threeEmptyValues` to the challenge:
 

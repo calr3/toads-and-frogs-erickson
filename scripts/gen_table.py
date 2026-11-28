@@ -13,6 +13,8 @@ Usage: python3 scripts/gen_table.py NAME PREFIX [CHUNKS_N CHUNKS_S]   (PREFIX_N.
 """
 import os
 import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from port_module import lean_file, write_lean  # noqa: E402
 
 name, prefix = sys.argv[1], sys.argv[2]
 cn, cs = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (4, 4)
@@ -63,7 +65,7 @@ for k, xs in tabs.items():
     for j in range(0, len(parts), FILE_PARTS):
         fn = f'{name}Data{k}{j // FILE_PARTS}'
         datafiles.append(fn)
-        with open(f'Cgt/Tab/{fn}.lean', 'w') as f:
+        with lean_file(f'Cgt/Tab/{fn}.lean') as f:
             f.write(f'/-! {HEADER}: text of the table `{k}` of `tab{name}{k}`, parts {j} to '
                     f'{min(j + FILE_PARTS, len(parts)) - 1}. -/\n\n')
             f.write('namespace Cgt\nnamespace Table\n\n')
@@ -71,7 +73,7 @@ for k, xs in tabs.items():
                 f.write(f'def tab{name}{k}{i} : String :=\n  "{parts[i]}"\n\n')
                 partnames[k].append(f'tab{name}{k}{i}')
             f.write('end Table\nend Cgt\n')
-with open(f'Cgt/Tab/{name}Data.lean', 'w') as f:
+with lean_file(f'Cgt/Tab/{name}Data.lean') as f:
     f.write('import Cgt.Table\n' + ''.join(f'import Cgt.Tab.{fn}\n' for fn in datafiles) + '\n')
     f.write(f'/-! {HEADER}: a strategy table ({len(tabs["N"])} positions `≤ 0`, '
             f'{len(tabs["S"])} positions `≤ ∗`). -/\n\n')
@@ -92,7 +94,7 @@ for k, c in (('N', cn), ('S', cs)):
     for i in range(c):
         fn = f'{name}Check{k}{i}'
         files.append(fn)
-        with open(f'Cgt/Tab/{fn}.lean', 'w') as f:
+        with lean_file(f'Cgt/Tab/{fn}.lean') as f:
             f.write(f'import Cgt.Tab.{name}Data\n\n')
             f.write(f'/-! {HEADER}: part {i} of the check of the table `{k}`, evaluated by `native_decide`,\n'
                     'which trusts the Lean compiler: it adds an axiom asserting the result of the compiled\n'
@@ -102,7 +104,7 @@ for k, c in (('N', cn), ('S', cs)):
                     '  native_decide\n\n')
             f.write('end Table\nend Cgt\n')
 
-with open(f'Cgt/Tab/{name}Checks.lean', 'w') as f:
+with lean_file(f'Cgt/Tab/{name}Checks.lean') as f:
     f.write(''.join(f'import Cgt.Tab.{fn}\n' for fn in files) + '\n')
     f.write(f'/-! {HEADER}: the chunks of the check assembled. -/\n\n')
     f.write('namespace Cgt\nnamespace Table\n\n')

@@ -1,4 +1,8 @@
-import Cgt.Infinitesimal
+module
+
+public import Cgt.Infinitesimal
+
+@[expose] public section
 
 /-!
 # Toads and Frogs

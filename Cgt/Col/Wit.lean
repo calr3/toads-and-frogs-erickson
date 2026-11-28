@@ -1,4 +1,8 @@
-import Cgt.Col.Mirror
+module
+
+public import Cgt.Col.Mirror
+
+@[expose] public section
 
 /-!
 # Every run list has a witness of its key within margin 4

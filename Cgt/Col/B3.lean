@@ -1,7 +1,11 @@
-import Cgt.Col.Sound
-import Cgt.Col.B3Blocks
-import Cgt.Basic
-import Cgt.FamilyA1
+module
+
+public import Cgt.Col.Sound
+public import Cgt.Col.B3Blocks
+public import Cgt.Basic
+public import Cgt.FamilyA1
+
+@[expose] public section
 
 /-!
 # The column `b = 3`: `Tᵃ □³ Fᵃ` is infinitesimal for every `a`

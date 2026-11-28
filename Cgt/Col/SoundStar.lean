@@ -1,5 +1,9 @@
-import Cgt.Col.Sound
-import Cgt.RowA2Values
+module
+
+public import Cgt.Col.Sound
+public import Cgt.RowA2Values
+
+@[expose] public section
 
 /-!
 # Soundness of the finite check for `≤ ∗`

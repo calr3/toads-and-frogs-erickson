@@ -1,5 +1,9 @@
-import Cgt.Moves
-import Cgt.Four
+module
+
+public import Cgt.Moves
+public import Cgt.Four
+
+@[expose] public section
 
 /-!
 # Positions as lists of runs

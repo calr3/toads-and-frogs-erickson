@@ -1,4 +1,8 @@
-import Cgt.Game
+module
+
+public import Cgt.Game
+
+@[expose] public section
 
 /-!
 # Infinitesimals

@@ -1,4 +1,8 @@
-import Cgt.OneFrog.Exception
+module
+
+public import Cgt.OneFrog.Exception
+
+@[expose] public section
 
 /-!
 # Thanatipanonda's Conjecture T1

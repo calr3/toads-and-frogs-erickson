@@ -1,4 +1,8 @@
-import Cgt.Sum.Gen.T3
+module
+
+public import Cgt.Sum.Gen.T3
+
+@[expose] public section
 
 /-!
 # Three empty squares: `Tᵃ □³ Fᵇ = {a - b | a - b}` for `a, b ≥ 4`

@@ -1,5 +1,9 @@
-import Cgt.RowA2Zero
-import Cgt.Decide
+module
+
+public import Cgt.RowA2Zero
+public import Cgt.Decide
+
+@[expose] public section
 
 /-!
 # Exact values in the row `a = 2`

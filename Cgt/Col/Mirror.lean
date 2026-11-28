@@ -1,4 +1,8 @@
-import Cgt.Col.Margin
+module
+
+public import Cgt.Col.Margin
+
+@[expose] public section
 
 /-!
 # Mirror symmetry of the margin relation, and Right moves

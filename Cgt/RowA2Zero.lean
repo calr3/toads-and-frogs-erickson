@@ -1,5 +1,9 @@
-import Cgt.RowA2ZeroData
-import Cgt.RowA2
+module
+
+public import Cgt.RowA2ZeroData
+public import Cgt.RowA2
+
+@[expose] public section
 
 /-!
 # Exact values in the row `a = 2`: `TT □ᵇ FF = 0` for even `b ≥ 6`

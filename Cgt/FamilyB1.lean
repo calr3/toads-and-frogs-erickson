@@ -1,4 +1,8 @@
-import Cgt.DLP
+module
+
+public import Cgt.DLP
+
+@[expose] public section
 
 /-!
 # The family `Tᵃ □ Fᵃ` (`b = 1`)

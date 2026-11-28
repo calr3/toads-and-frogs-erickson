@@ -1,6 +1,10 @@
-import Cgt.Col.B4Checks
-import Cgt.Basic
-import Cgt.FamilyA1
+module
+
+public import Cgt.Col.B4Checks
+public import Cgt.Basic
+public import Cgt.FamilyA1
+
+@[expose] public section
 
 /-!
 # The column `b = 4`: `Tᵃ □⁴ Fᵃ` is infinitesimal for every `a`

@@ -1,4 +1,8 @@
-import Cgt.OneFrog.T1
+module
+
+public import Cgt.OneFrog.T1
+
+@[expose] public section
 
 /-!
 # The exception of Conjecture T1: `Tᵃ □ F = {{a - 2 | 1} | 0}` for `a ≥ 2`

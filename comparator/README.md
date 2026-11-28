@@ -16,7 +16,7 @@ trusted statement:
   (`unequal`), and `ThreeEmptyValues`.
 * `Solution.lean` imports `Cgt.Conjecture5`, `Cgt.RowA2Odd`, `Cgt.OneFrog.Main` and
   `Cgt.Sum.Three`, which prove them.
-* `config.json` lists the five theorems and permits only `propext`, `Quot.sound` and
+* `comparator.json` (repository root) lists the five theorems and permits only `propext`, `Quot.sound` and
   `Classical.choice`:
   * `Cgt.conjecture5_of_openCases : OpenCases → Conjecture5`: every case outside `OpenCases` is
     proved;
@@ -46,7 +46,7 @@ setuid-root `bwrap`):
 
 ```sh
 lake build
-lake comparator --config comparator/config.json
+lake comparator --config comparator.json
 ```
 
 After changing `Cgt/Statement.lean`, regenerate the challenge with
@@ -54,7 +54,7 @@ After changing `Cgt/Statement.lean`, regenerate the challenge with
 
 ## Status
 
-`lake comparator --config comparator/config.json` accepted all five theorems on 2026-11-24, on the
+`lake comparator --config comparator.json` accepted all five theorems on 2026-11-24, on the
 tree of the commit that added `threeEmptyValues` to the challenge:
 
 ```

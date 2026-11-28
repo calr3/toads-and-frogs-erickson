@@ -1,10 +1,14 @@
-import Cgt.Basic
-import Cgt.FiniteCases
-import Cgt.SmallCases
-import Cgt.FamilyB1
-import Cgt.FamilyB2
-import Cgt.RowA2
-import Cgt.Col.Column3
+module
+
+public import Cgt.Basic
+public import Cgt.FiniteCases
+public import Cgt.SmallCases
+public import Cgt.FamilyB1
+public import Cgt.FamilyB2
+public import Cgt.RowA2
+public import Cgt.Col.Column3
+
+@[expose] public section
 
 /-!
 # Erickson's Conjecture 5 for Toads and Frogs

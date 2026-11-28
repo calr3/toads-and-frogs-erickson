@@ -7,7 +7,7 @@ Every position in the strategy DAG becomes one lemma:
 The moves are checked by `decide` in the kernel; the lemmas are combined with the helper
 theorems of `Cgt/Certificate.lean`.
 
-Usage: gen_cert.py a b > Cgt/Cert/Case_a_b.lean
+Usage: gen_cert.py a b | split_cert.py a b   (writes Cgt/Cert/Case_a_b.lean, split if long)
 """
 import sys
 from functools import lru_cache

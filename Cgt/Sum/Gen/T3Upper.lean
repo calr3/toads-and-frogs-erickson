@@ -1,6 +1,10 @@
-import Cgt.Sum.Rules
-import Cgt.OneFrog.T1
-import Cgt.OneFrog.Exception
+module
+
+public import Cgt.Sum.Rules
+public import Cgt.OneFrog.T1
+public import Cgt.OneFrog.Exception
+
+@[expose] public section
 
 set_option linter.unusedSimpArgs false
 

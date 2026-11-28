@@ -1,4 +1,8 @@
-import Cgt.OneFrog.Num
+module
+
+public import Cgt.OneFrog.Num
+
+@[expose] public section
 
 /-!
 # Integers of either sign as games

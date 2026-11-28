@@ -1,4 +1,8 @@
-import Cgt.Moves
+module
+
+public import Cgt.Moves
+
+@[expose] public section
 
 /-!
 # The family `T □ᵇ F` (`a = 1`)

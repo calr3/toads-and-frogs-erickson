@@ -1,5 +1,9 @@
-import Cgt.OneFrog.Lower
-import Cgt.OneFrog.Upper
+module
+
+public import Cgt.OneFrog.Lower
+public import Cgt.OneFrog.Upper
+
+@[expose] public section
 
 /-!
 # Positions with one frog: Thanatipanonda's Conjecture T1

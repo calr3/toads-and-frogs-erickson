@@ -1,4 +1,8 @@
-import Cgt.FamilyA1
+module
+
+public import Cgt.FamilyA1
+
+@[expose] public section
 
 /-!
 # Trivial families: `a = 0` and `b = 0`

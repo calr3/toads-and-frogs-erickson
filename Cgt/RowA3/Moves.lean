@@ -1,4 +1,8 @@
-import Cgt.Six
+module
+
+public import Cgt.Six
+
+@[expose] public section
 
 /-!
 # Single moves of six-piece positions, with explicit results

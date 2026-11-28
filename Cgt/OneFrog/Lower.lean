@@ -1,4 +1,8 @@
-import Cgt.OneFrog.Rules
+module
+
+public import Cgt.OneFrog.Rules
+
+@[expose] public section
 
 /-!
 # One-frog positions: lower bounds

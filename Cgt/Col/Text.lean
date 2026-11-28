@@ -1,4 +1,8 @@
-import Cgt.Col.Check
+module
+
+public import Cgt.Col.Check
+
+@[expose] public section
 
 /-!
 # Key trees from run-length text

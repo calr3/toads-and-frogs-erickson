@@ -1,4 +1,8 @@
-import Cgt.Col.Key
+module
+
+public import Cgt.Col.Key
+
+@[expose] public section
 
 /-!
 # The finite check for the column

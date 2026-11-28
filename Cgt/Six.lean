@@ -1,4 +1,8 @@
-import Cgt.Four
+module
+
+public import Cgt.Four
+
+@[expose] public section
 
 /-!
 # Positions with six pieces

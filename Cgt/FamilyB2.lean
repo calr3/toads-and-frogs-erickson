@@ -1,4 +1,8 @@
-import Cgt.FamilyB1
+module
+
+public import Cgt.FamilyB1
+
+@[expose] public section
 
 /-!
 # The family `Tᵃ □□ Fᵃ` (`b = 2`), following Thanatipanonda

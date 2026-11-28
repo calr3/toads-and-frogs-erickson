@@ -1,4 +1,8 @@
-import Cgt.Col.Dead
+module
+
+public import Cgt.Col.Dead
+
+@[expose] public section
 
 /-!
 # The structure of a Left move

@@ -1,4 +1,8 @@
-import Cgt.Decide
+module
+
+public import Cgt.Decide
+
+@[expose] public section
 
 /-!
 # Kernel-checked finite cases

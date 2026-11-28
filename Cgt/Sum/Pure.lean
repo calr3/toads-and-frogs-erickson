@@ -1,5 +1,9 @@
-import Cgt.ToadsFrogs
-import Cgt.Sum.ZNum
+module
+
+public import Cgt.ToadsFrogs
+public import Cgt.Sum.ZNum
+
+@[expose] public section
 
 /-!
 # Positions with only toads or only frogs

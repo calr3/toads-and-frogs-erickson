@@ -1,4 +1,8 @@
-import Cgt.RowA2Odd.Inv
+module
+
+public import Cgt.RowA2Odd.Inv
+
+@[expose] public section
 
 /-!
 # Single moves of four-piece positions, with explicit results

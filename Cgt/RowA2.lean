@@ -1,6 +1,10 @@
-import Cgt.RowA2Data
-import Cgt.Basic
-import Cgt.FamilyB1
+module
+
+public import Cgt.RowA2Data
+public import Cgt.Basic
+public import Cgt.FamilyB1
+
+@[expose] public section
 
 /-!
 # The row `a = 2`: `TT □ᵇ FF` is infinitesimal for every `b`

@@ -10,7 +10,9 @@ Usage: python3 scripts/gen_challenge.py   (from the repository root)
 """
 import re
 
-HEADER = '''/-!
+PRELUDE = 'module\n\n@[expose] public section\n\n'
+
+HEADER = PRELUDE + '''/-!
 # Challenge for Comparator
 
 The statements of the main theorems, proved in `Cgt/Conjecture5.lean`, `Cgt/RowA2Odd.lean`,
@@ -54,7 +56,8 @@ end Cgt
 '''
 
 src = open('Cgt/Statement.lean').read()
-body = re.sub(r'\A/-!.*?-/\n\n', '', src, count=1, flags=re.S)   # drop the module docstring
+assert src.startswith(PRELUDE), 'Statement.lean must start with the module header'
+body = re.sub(r'\A/-!.*?-/\n\n', '', src[len(PRELUDE):], count=1, flags=re.S)   # drop the docstring
 assert 'import' not in body.split('namespace Cgt')[0], 'Statement.lean must import nothing'
 open('Challenge.lean', 'w').write(HEADER + body.rstrip('\n') + THEOREMS)
 print('wrote Challenge.lean')

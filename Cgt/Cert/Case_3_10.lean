@@ -1,4 +1,8 @@
-import Cgt.Certificate
+module
+
+public import Cgt.Certificate
+
+@[expose] public section
 
 /-! Machine-generated certificate: `T^3 □^10 F^3` is infinitesimal. -/
 

@@ -1,10 +1,14 @@
-import Cgt.RowA2Values
-import Cgt.RowA2Odd.CloseTTFF
-import Cgt.RowA2Odd.CloseTFTF
-import Cgt.RowA2Odd.CloseFTTF
-import Cgt.RowA2Odd.CloseTFFT
-import Cgt.RowA2Odd.CloseFTFT
-import Cgt.RowA2Odd.CloseFFTT
+module
+
+public import Cgt.RowA2Values
+public import Cgt.RowA2Odd.CloseTTFF
+public import Cgt.RowA2Odd.CloseTFTF
+public import Cgt.RowA2Odd.CloseFTTF
+public import Cgt.RowA2Odd.CloseTFFT
+public import Cgt.RowA2Odd.CloseFTFT
+public import Cgt.RowA2Odd.CloseFFTT
+
+@[expose] public section
 
 /-!
 # Exact values in the row `a = 2` for every `b` (Thanatipanonda's Conjecture T2)

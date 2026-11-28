@@ -1,4 +1,8 @@
-import Cgt.Decide
+module
+
+public import Cgt.Decide
+
+@[expose] public section
 
 /-!
 # Symbolic computation of moves

@@ -1,4 +1,8 @@
-import Cgt.FamilyA1
+module
+
+public import Cgt.FamilyA1
+
+@[expose] public section
 
 /-!
 # Strategy certificates

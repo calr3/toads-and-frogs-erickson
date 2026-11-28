@@ -1,4 +1,8 @@
-import Cgt.Certificate
+module
+
+public import Cgt.Certificate
+
+@[expose] public section
 
 /-!
 # Positions with four pieces

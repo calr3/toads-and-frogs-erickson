@@ -1,6 +1,10 @@
-import Cgt.ToadsFrogs
-import Cgt.OneFrog.Num
-import Cgt.OneFrog.Pos
+module
+
+public import Cgt.ToadsFrogs
+public import Cgt.OneFrog.Num
+public import Cgt.OneFrog.Pos
+
+@[expose] public section
 
 /-!
 # One-frog positions: moves and comparison rules

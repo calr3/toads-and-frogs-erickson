@@ -1,4 +1,8 @@
-import Cgt.ToadsFrogs
+module
+
+public import Cgt.ToadsFrogs
+
+@[expose] public section
 
 /-!
 # Deciding stops of concrete Toads and Frogs positions

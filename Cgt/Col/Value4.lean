@@ -1,7 +1,11 @@
-import Cgt.Col.B4SChecks
-import Cgt.Col.B4
-import Cgt.Col.Wit
-import Cgt.Col.RuleF2
+module
+
+public import Cgt.Col.B4SChecks
+public import Cgt.Col.B4
+public import Cgt.Col.Wit
+public import Cgt.Col.RuleF2
+
+@[expose] public section
 
 /-!
 # The exact values of the column `b = 4`

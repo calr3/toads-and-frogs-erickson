@@ -1,4 +1,8 @@
-import Cgt.Col.Runs
+module
+
+public import Cgt.Col.Runs
+
+@[expose] public section
 
 /-!
 # Keys and witnesses for run lists

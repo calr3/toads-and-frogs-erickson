@@ -1,4 +1,8 @@
-import Cgt.RowA2Values
+module
+
+public import Cgt.RowA2Values
+
+@[expose] public section
 
 /-!
 # Strategy tables for single positions

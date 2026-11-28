@@ -1,4 +1,8 @@
-import Cgt.Tab.V612Checks
+module
+
+public import Cgt.Tab.V612Checks
+
+@[expose] public section
 
 /-!
 # `T⁶ □¹² F⁶` is neither `0` nor `∗`

@@ -1,7 +1,11 @@
-import Cgt.Conjecture5
-import Cgt.RowA2Odd
-import Cgt.OneFrog.Main
-import Cgt.Sum.Three
+module
+
+public import Cgt.Conjecture5
+public import Cgt.RowA2Odd
+public import Cgt.OneFrog.Main
+public import Cgt.Sum.Three
+
+@[expose] public section
 
 /-!
 # Solution for Comparator

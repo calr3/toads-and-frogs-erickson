@@ -1,6 +1,10 @@
-import Cgt.Col.B3SBlocks
-import Cgt.Col.Column3
-import Cgt.Col.SoundStar
+module
+
+public import Cgt.Col.B3SBlocks
+public import Cgt.Col.Column3
+public import Cgt.Col.SoundStar
+
+@[expose] public section
 
 /-!
 # The exact values of the column `b = 3`

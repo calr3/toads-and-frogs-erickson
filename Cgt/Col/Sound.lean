@@ -1,4 +1,8 @@
-import Cgt.Col.Rel
+module
+
+public import Cgt.Col.Rel
+
+@[expose] public section
 
 /-!
 # Soundness of the finite check

@@ -1,49 +1,53 @@
-import Cgt.Game
-import Cgt.Infinitesimal
-import Cgt.ToadsFrogs
-import Cgt.Decide
-import Cgt.SmallCases
-import Cgt.Moves
-import Cgt.FamilyA1
-import Cgt.Basic
-import Cgt.FiniteCases
-import Cgt.Conjecture5
-import Cgt.DLP
-import Cgt.FamilyB1
-import Cgt.FamilyB2
-import Cgt.Certificate
-import Cgt.Four
-import Cgt.Shape4
-import Cgt.RowA2Data
-import Cgt.RowA2
-import Cgt.RowA2ZeroData
-import Cgt.RowA2Zero
-import Cgt.RowA2Values
-import Cgt.Col.Runs
-import Cgt.Col.Key
-import Cgt.Col.Check
-import Cgt.Col.Rel
-import Cgt.Col.Sound
-import Cgt.Col.Dead
-import Cgt.Col.Margin
-import Cgt.Col.B3
-import Cgt.Col.Mirror
-import Cgt.Col.Wit
-import Cgt.Col.Column3
-import Cgt.Col.SoundStar
-import Cgt.Table
-import Cgt.Col.Value3
-import Cgt.RowA2Odd
-import Cgt.OneFrog.Num
-import Cgt.OneFrog.Pos
-import Cgt.OneFrog.Rules
-import Cgt.OneFrog.Lower
-import Cgt.OneFrog.Upper
-import Cgt.OneFrog.T1
-import Cgt.OneFrog.Exception
-import Cgt.OneFrog.Main
-import Cgt.Sum.ZNum
-import Cgt.Sum.Block
-import Cgt.Sum.Pure
-import Cgt.Sum.Rules
-import Cgt.Sum.Three
+module
+
+public import Cgt.Game
+public import Cgt.Infinitesimal
+public import Cgt.ToadsFrogs
+public import Cgt.Decide
+public import Cgt.SmallCases
+public import Cgt.Moves
+public import Cgt.FamilyA1
+public import Cgt.Basic
+public import Cgt.FiniteCases
+public import Cgt.Conjecture5
+public import Cgt.DLP
+public import Cgt.FamilyB1
+public import Cgt.FamilyB2
+public import Cgt.Certificate
+public import Cgt.Four
+public import Cgt.Shape4
+public import Cgt.RowA2Data
+public import Cgt.RowA2
+public import Cgt.RowA2ZeroData
+public import Cgt.RowA2Zero
+public import Cgt.RowA2Values
+public import Cgt.Col.Runs
+public import Cgt.Col.Key
+public import Cgt.Col.Check
+public import Cgt.Col.Rel
+public import Cgt.Col.Sound
+public import Cgt.Col.Dead
+public import Cgt.Col.Margin
+public import Cgt.Col.B3
+public import Cgt.Col.Mirror
+public import Cgt.Col.Wit
+public import Cgt.Col.Column3
+public import Cgt.Col.SoundStar
+public import Cgt.Table
+public import Cgt.Col.Value3
+public import Cgt.RowA2Odd
+public import Cgt.OneFrog.Num
+public import Cgt.OneFrog.Pos
+public import Cgt.OneFrog.Rules
+public import Cgt.OneFrog.Lower
+public import Cgt.OneFrog.Upper
+public import Cgt.OneFrog.T1
+public import Cgt.OneFrog.Exception
+public import Cgt.OneFrog.Main
+public import Cgt.Sum.ZNum
+public import Cgt.Sum.Block
+public import Cgt.Sum.Pure
+public import Cgt.Sum.Rules
+public import Cgt.Sum.Three
+
+@[expose] public section

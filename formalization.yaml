@@ -1,0 +1,192 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4 (Palomar submission metadata). Checked by scripts/validate-formalization.rb.
+version: "v0.4"
+
+project:
+  name: "Toads and Frogs: Thanatipanonda's Conjectures T1 and T2, and partial progress on Erickson's Conjecture 5"
+  description: >-
+    A self-contained Lean 4 development (Lean core only, no Mathlib) of short partizan games and
+    the game Toads and Frogs, with five theorems checked by Comparator. (1) Thanatipanonda's
+    Conjecture T1: the value of every one-frog position □ˡTᵃ□ᵇF□ʳ with a ≥ 1 and l ≤ r is given by
+    an explicit formula in l, a, b, r (Erickson had proved the cases l = r = 0 and b = 0).
+    (2) Thanatipanonda's Conjecture T2: TT□ᵇFF = ∗ if 2 ≤ b ≤ 4 or b ≡ 1 (mod 6), and 0
+    otherwise, for every b (previously computed for b ≤ 103). (3) Partial progress on Erickson's
+    Conjecture 5 (1996), that the starting position Tᵃ□ᵇFᵃ is infinitesimal for every (a, b) other
+    than (3, 2): it is proved for a ≤ 2, for b ≤ 3, and whenever 2a + b ≤ 12, so the conjecture is
+    reduced to the open cases a ≥ 3, b ≥ 4, 2a + b ≥ 13; the conjecture itself remains open.
+    (4) The exception is genuine: TTT□□FFF is not infinitesimal. (5) A machine-checked proof of
+    Thanatipanonda's theorem Tᵃ□³Fᵇ = {a − b | a − b} for all a, b ≥ 4, previously proved by hand.
+    Further results in the repository (the column b = 4 of Conjecture 5 and its exact values, and a
+    counterexample to Thanatipanonda's Conjecture T4) use native_decide and are not part of this
+    Comparator check.
+  authors:
+    - "Charlie Reams"
+  license: "MIT"
+  responsible_maintainers:
+    - "Charlie Reams"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["91A46", "68V20"]
+
+sources:
+  - title: "New Toads and Frogs Results"
+    authors:
+      - "Jeff Erickson"
+    contributors:
+      - name: "Richard J. Nowakowski"
+        role: "editor of the volume Games of No Chance"
+    type: "paper"
+    location: "R. J. Nowakowski (ed.), Games of No Chance, MSRI Publications 29, Cambridge University Press, 1996, pp. 299-310"
+    relationship: "other"
+    note: >-
+      States Conjecture 7.5 (Erickson's Conjecture 5), whose cases are proved here
+      (conjecture5_of_openCases) and whose exception (3, 2) is confirmed here
+      (not_infinitesimal_3_2). Also proves the cases l = r = 0 and b = 0 of the one-frog values,
+      which conjectureT1 reproves as special cases.
+  - title: "Further Hopping with Toads and Frogs"
+    authors:
+      - "Thotsaporn Thanatipanonda"
+    type: "paper"
+    id: "arXiv:0804.0640"
+    location: "Electronic Journal of Combinatorics 18(1) (2011), #P67; preprint arXiv:0804.0640 (2008)"
+    relationship: "other"
+    note: >-
+      States Conjectures T1 and T2 (Conjectures 1 and 2 of the preprint), which are proved here
+      (conjectureT1, exactValuesA2), and Theorem D.3 of the preprint (three empty squares),
+      stated there without proof. Conjecture T1 as printed in the preprint also covers TᵃF
+      (l = r = b = 0, a ≥ 2), where its formula is negative and the value is 0; the Lean statement
+      valueT1 takes the true value there, as documented in Challenge.lean.
+  - title: "Symbolic-computational methods in combinatorial game theory and Ramsey theory"
+    authors:
+      - "Thotsaporn Thanatipanonda"
+    type: "other"
+    id: "doi:10.7282/T30G3K3F"
+    location: "PhD thesis, Rutgers University, 2008"
+    relationship: "independently-proves"
+    note: >-
+      Theorem 5.6.1 proves Tᵃ□³Fᵇ = {a − b | a − b} for all a, b ≥ 4 by hand. threeEmptyValues
+      states the same theorem; the Lean proof is a computer-generated proof plan, not a
+      translation of the thesis proof.
+  - title: "Three Results of Combinatorial Game Toads and Frogs"
+    authors:
+      - "Thotsaporn Thanatipanonda"
+    type: "other"
+    location: "Manuscript dated 18 March 2011; private communication, not publicly available"
+    relationship: "independently-proves"
+    note: >-
+      Gives a full proof of Tᵃ□³Fᵇ = {a − b | a − b} for a, b ≥ 4 (Section 3), using a Blocking
+      Rule X FF Y ≤ X + Y. The Lean proof of threeEmptyValues also uses this rule, proved in Lean,
+      but its case analysis is generated independently. This source cannot be independently
+      confirmed by readers.
+  - title: "A Symbolic Finite-State Approach for Automated Proving of Theorems in Combinatorial Game Theory"
+    authors:
+      - "Thotsaporn Thanatipanonda"
+      - "Doron Zeilberger"
+    type: "paper"
+    id: "arXiv:0710.4951"
+    location: "arXiv:0710.4951 (2007)"
+    relationship: "background"
+    note: "The symbolic finite-state method that inspired the shape method used for the row a = 2."
+  - title: "Winning Ways for your Mathematical Plays"
+    authors:
+      - "Elwyn Berlekamp"
+      - "John Conway"
+      - "Richard Guy"
+    type: "book"
+    location: "Academic Press, 1982"
+    relationship: "background"
+    note: "Background on short partizan games, infinitesimals and Toads and Frogs."
+
+related_formalizations:
+  - id: "https://github.com/bloomberg/game-trees/pull/17"
+    relationship: "independent"
+    note: >-
+      An unmerged Rocq pull request (July 2026) for Toads and Frogs boards of at most four squares.
+      No Lean formalisation of Toads and Frogs was found (see docs/LITERATURE.md).
+
+status:
+  scope: >-
+    Comparator checks five theorems, stated in Challenge.lean in Lean core only:
+    not_infinitesimal_3_2, conjecture5_of_openCases, exactValuesA2, conjectureT1 and
+    threeEmptyValues. Erickson's Conjecture 5 is not proved: conjecture5_of_openCases only shows
+    that it follows from the cases OpenCases (a ≥ 3, b ≥ 4, 2a + b ≥ 13). Results whose proofs use
+    native_decide (the column b = 4 and its exact values, and T⁶□¹²F⁶ being neither 0 nor ∗) and the
+    machine-generated certificates for single cases (3, 7) to (3, 12), (4, 5) and others are in the
+    repository but outside this check (lake build CgtNative, lake build CgtCerts). Computed values
+    reported in the README and paper are not formal results.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agents in Claude Code sessions wrote most of the Lean code, the Python search and
+        certificate generators, and the documentation, with commits reviewed and directed by the
+        author; Lean's kernel, decide +kernel, omega and Comparator check the proofs.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud containers and local machines"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The author directed the research and chose the problems; AI agents (Claude, via Claude Code)
+    carried out most of the searches, proof engineering and writing. Commits by the agents carry
+    Co-Authored-By trailers in the git history. Machine-generated Lean files (certificates, shape
+    tables, check chunks) are produced by the scripts in scripts/ and tools/.
+
+fidelity:
+  divergences: >-
+    Conjecture T1 as printed in the preprint of Thanatipanonda's paper gives a negative value for
+    TᵃF (l = r = b = 0, a ≥ 2), where the true value is 0; valueT1 in Challenge.lean uses the true
+    value and its comment explains the departure. Conjecture T2 is stated for b ≥ 7; exactValuesA2
+    also covers b ≤ 6. Otherwise none known.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statements in Challenge.lean were audited by the author against the cited sources. The
+    proofs are checked by Lean's kernel and by Comparator (with the NanoDa and con-ron kernels via
+    scripts/verify-comparator.sh). No independent human review of the mathematics has been done.
+
+alignment:
+  namespace: "Cgt"
+  statements:
+    - source: "Erickson 1996, Conjecture 7.5 (exception)"
+      lean: "Cgt.not_infinitesimal_3_2"
+      module: "Cgt.Conjecture5"
+      status: "proved"
+      note: "TTT□□FFF is not infinitesimal (its value is ±1/8)."
+    - source: "Erickson 1996, Conjecture 7.5"
+      lean: "Cgt.conjecture5_of_openCases"
+      module: "Cgt.Conjecture5"
+      status: "partial"
+      note: >-
+        The conjecture follows from its cases with a ≥ 3, b ≥ 4, 2a + b ≥ 13 (OpenCases); every
+        other case is proved. The conjecture itself remains open.
+    - source: "Thanatipanonda 2011, Conjecture T2"
+      lean: "Cgt.exactValuesA2"
+      module: "Cgt.RowA2Odd"
+      status: "proved"
+      note: "Also includes the values for b ≤ 6, which the conjecture does not state."
+    - source: "Thanatipanonda 2011, Conjecture T1"
+      lean: "Cgt.conjectureT1"
+      module: "Cgt.OneFrog.Main"
+      status: "proved"
+      note: "With the value 0 for TᵃF, where the printed formula is wrong (see fidelity)."
+    - source: "Thanatipanonda 2008, Theorem 5.6.1; preprint of Thanatipanonda 2011, Theorem D.3"
+      lean: "Cgt.threeEmptyValues"
+      module: "Cgt.Sum.Three"
+      status: "proved"
+      note: "An independent, machine-checked proof of a known theorem."
+
+acknowledgements: >-
+  Thanks to Thotsaporn Thanatipanonda for his manuscript "Three Results of Combinatorial Game Toads
+  and Frogs". Built with Lean 4 and Lake; checked with Comparator.

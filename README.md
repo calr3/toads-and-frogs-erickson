@@ -278,7 +278,7 @@ are infinitesimal but neither `0` nor `∗` (below); and `∗2`, `∗3` below ar
 The main theorem, `conjecture5_of_openCases : OpenCases → Conjecture5`, the exception
 `not_infinitesimal_3_2`, Thanatipanonda's Conjectures T2, `exactValuesA2 : ExactValuesA2`, and
 T1, `conjectureT1 : ConjectureT1`, and his theorem for three empty squares,
-`threeEmptyValues : ThreeEmptyValues`, can be checked with Comparator (`lake comparator --config comparator/config.json`). `Challenge.lean` states them, with `sorry`, after
+`threeEmptyValues : ThreeEmptyValues`, can be checked with Comparator (`lake comparator --config comparator.json`). `Challenge.lean` states them, with `sorry`, after
 a verbatim copy of `Cgt/Statement.lean`: the definitions of games, infinitesimals, `∗`, the rules,
 the starting positions, `Conjecture5`, `OpenCases`, `valueA2`, `ExactValuesA2`, the one-frog
 positions, `valueT1` and `ConjectureT1`, in Lean core only. Comparator checks that `Solution.lean` proves exactly these statements, with no axioms
@@ -346,7 +346,17 @@ Build with `lake build` (Lean `v4.36.0-rc2`). `lake build CgtNative` builds the 
   CgtCerts` checks the generated certificates in `Cgt/Cert/` for `(3, 4)`, `(3, 7)` to `(3, 12)`,
   `(4, 5)`, `(5, 3)` and `(6, 3)`. These are cases that plain kernel `decide` cannot handle
   within memory. The larger ones take 10 to 50 minutes each and run to tens of thousands of
-  lemmas.
+  lemmas, so `scripts/split_cert.py` cuts each into parts of at most 8,000 lines
+  (`Cgt/Cert/Case_a_b/Part<i>.lean`, each importing the one before):
+  `python3 scripts/gen_cert.py a b | python3 scripts/split_cert.py a b`. (`(4, 6)` is generated too
+  but is not in `CgtCerts`.)
+* Every Lean file uses the module system (`module`, `public import`, `@[expose] public section`),
+  as Palomar requires; `scripts/port_module.py` adds these headers, and the generators in
+  `scripts/` write them.
+* `formalization.yaml`, `comparator.json`, `scripts/verify-comparator.sh`,
+  `scripts/check-lean-sources.py` and `scripts/validate-formalization.rb`: the metadata and checks
+  for submitting to the [Palomar](https://submit.palomar-registry.org/) registry (from the
+  Palomar template; see [comparator/README.md](comparator/README.md#palomar)).
 
 ## Observations
 

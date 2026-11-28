@@ -1,4 +1,8 @@
-import Cgt.Basic
+module
+
+public import Cgt.Basic
+
+@[expose] public section
 
 /-!
 # The one-sided Death Leap Principle

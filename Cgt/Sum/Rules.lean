@@ -1,6 +1,10 @@
-import Cgt.Col.Runs
-import Cgt.Sum.ZNum
-import Cgt.Sum.Block
+module
+
+public import Cgt.Col.Runs
+public import Cgt.Sum.ZNum
+public import Cgt.Sum.Block
+
+@[expose] public section
 
 /-!
 # Comparison rules for positions given as run lists

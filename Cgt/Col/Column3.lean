@@ -1,5 +1,9 @@
-import Cgt.Col.B3
-import Cgt.Col.Wit
+module
+
+public import Cgt.Col.B3
+public import Cgt.Col.Wit
+
+@[expose] public section
 
 /-!
 # The column `b = 3`

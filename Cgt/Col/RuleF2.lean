@@ -1,4 +1,8 @@
-import Cgt.Col.Key
+module
+
+public import Cgt.Col.Key
+
+@[expose] public section
 
 /-!
 # The gap rule of the exact values of the column `b = 4`

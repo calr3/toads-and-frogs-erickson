@@ -1,4 +1,8 @@
-import Cgt.Moves
+module
+
+public import Cgt.Moves
+
+@[expose] public section
 
 /-!
 # One-frog positions

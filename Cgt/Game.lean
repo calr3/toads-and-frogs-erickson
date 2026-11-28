@@ -1,4 +1,8 @@
-import Cgt.Statement
+module
+
+public import Cgt.Statement
+
+@[expose] public section
 
 /-!
 # Short partizan games

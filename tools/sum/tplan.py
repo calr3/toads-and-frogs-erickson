@@ -276,7 +276,7 @@ def failures(t, kind, b, conds, depth=0, seen=None, out=None):
 
 if __name__ == '__main__':
     import os
-    NEED = bool(os.environ.get('NEED')); LOOSEFIT = bool(os.environ.get('LOOSEFIT')); NEED2 = bool(os.environ.get('NEED2')); RSPLIT = bool(os.environ.get('RSPLIT')); MAXM = int(os.environ.get('MAXM', MAXM))
+    NEED = bool(os.environ.get('NEED')); LOOSEFIT = bool(os.environ.get('LOOSEFIT')); NEED2 = bool(os.environ.get('NEED2')); RSPLIT = bool(os.environ.get('RSPLIT')); MAXM = int(os.environ.get('MAXM', MAXM)); MAXCONDS = int(os.environ.get('MAXCONDS', MAXCONDS))
     a = sys.argv[1:]
     c = None if a[0] == '-' else int(a[0]); M = a[1]; d = None if a[2] == '-' else int(a[2])
     kind = a[3]; k = int(a[4])

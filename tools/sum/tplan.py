@@ -29,6 +29,7 @@ from bounds import phi
 sys.setrecursionlimit(1000000)
 GRID = 3
 NEED = False  # NEED=1 in the environment: accept uncovered one-frog / one-toad claims with a reservoir, at a high cost, and list them
+FAILMAX = 25      # failures() stops after this many claims (the search can be very large)
 HAND = set()      # (template, (sx, sy, k)) accepted without a plan
 
 def inst(t, x, y):
@@ -218,6 +219,7 @@ def collect(t, kind, b, conds):
 def failures(t, kind, b, conds, depth=0, seen=None, out=None):
     """True claims without a plan that have no smaller such claim below them."""
     if seen is None: seen, out = set(), []
+    if len(out) >= FAILMAX: return out
     key = (t, kind, b, conds)
     if key in seen or not valid(t) or not holds(t, kind, b, conds) or cost(*key)[0] < BIG: return out
     seen.add(key); sub = False

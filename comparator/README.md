@@ -86,8 +86,8 @@ Lean default kernel accepts the solution
 Your solution is okay!
 ```
 
-The full `./scripts/verify-comparator.sh`, with con-ron, remains to be run on a machine with more
-memory.
+The full `./scripts/verify-comparator.sh`, with con-ron, has not been completed locally. Palomar's
+own mechanical verification of the submission (commit `ff90cd0`) passed on 2026-11-29.
 
 Earlier, `./scripts/verify-comparator.sh` on 2026-11-28, after the port to the module system (Lean
 `v4.36.0-rc2`, `bwrap` 0.9.0, 4 cores, 15 GB of memory, 46 minutes in all):

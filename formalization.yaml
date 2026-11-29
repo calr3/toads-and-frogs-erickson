@@ -148,9 +148,11 @@ review:
   reviewers:
     - "none"
   notes: >-
-    The statements in Challenge.lean were audited by the author against the cited sources. The
-    proofs are checked by Lean's kernel and by Comparator (with the NanoDa and con-ron kernels via
-    scripts/verify-comparator.sh). No independent human review of the mathematics has been done.
+    The statements in Challenge.lean were audited by the author against the cited sources. Local
+    Comparator runs (comparator/README.md): Lean's kernel and NanoDa accepted the solution; the
+    local con-ron attempt did not complete (it ran out of memory on a 15 GB machine), so con-ron
+    was not checked locally. Palomar's own mechanical verification of the submission later passed
+    (2026-11-29). No independent human review of the mathematics has been done.
 
 alignment:
   namespace: "Cgt"

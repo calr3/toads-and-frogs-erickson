@@ -16,7 +16,7 @@ HEADER = PRELUDE + '''/-!
 # Challenge for Comparator
 
 The statements of the main theorems, proved in `Cgt/Conjecture5.lean`, `Cgt/RowA2Odd.lean`,
-`Cgt/OneFrog/Main.lean` and `Cgt/Sum/Three.lean` (imported by `Solution.lean`). Everything before the theorems is a verbatim copy of `Cgt/Statement.lean`, made
+`Cgt/OneFrog/Main.lean` (T1 and `oneFrogValues`) and `Cgt/Sum/Three.lean` (imported by `Solution.lean`). Everything before the theorems is a verbatim copy of `Cgt/Statement.lean`, made
 by `scripts/gen_challenge.py`; it uses Lean core only. See `comparator/README.md`.
 -/
 
@@ -46,6 +46,12 @@ theorem exactValuesA2 : ExactValuesA2 := by
 /-- **Thanatipanonda's Conjecture T1.** The value of `□ˡ Tᵃ □ᵇ F □ʳ` for every `a ≥ 1` and
 `l ≤ r` is `valueT1 l a b r`. -/
 theorem conjectureT1 : ConjectureT1 := by
+  sorry
+
+/-- **The values of one-frog positions**, with the toads anywhere: `phi`, `phi + 1/2`, `phi + 1` or
+`(phi + 1)∗` according to `room` and the parity of `gap` (see `OneFrogValues`). Conjecture T1 is a
+case. -/
+theorem oneFrogValues : OneFrogValues := by
   sorry
 
 /-- **Three empty squares.** `Tᵃ □³ Fᵇ = {a - b | a - b}` for all `a, b ≥ 4` (Thanatipanonda). -/

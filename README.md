@@ -277,11 +277,12 @@ are infinitesimal but neither `0` nor `∗` (below); and `∗2`, `∗3` below ar
 
 The main theorem, `conjecture5_of_openCases : OpenCases → Conjecture5`, the exception
 `not_infinitesimal_3_2`, Thanatipanonda's Conjectures T2, `exactValuesA2 : ExactValuesA2`, and
-T1, `conjectureT1 : ConjectureT1`, and his theorem for three empty squares,
+T1, `conjectureT1 : ConjectureT1`, the general theorem on one-frog positions of which T1 is a case,
+`oneFrogValues : OneFrogValues`, and his theorem for three empty squares,
 `threeEmptyValues : ThreeEmptyValues`, can be checked with Comparator (`lake comparator --config comparator.json`). `Challenge.lean` states them, with `sorry`, after
 a verbatim copy of `Cgt/Statement.lean`: the definitions of games, infinitesimals, `∗`, the rules,
 the starting positions, `Conjecture5`, `OpenCases`, `valueA2`, `ExactValuesA2`, the one-frog
-positions, `valueT1` and `ConjectureT1`, in Lean core only. Comparator checks that `Solution.lean` proves exactly these statements, with no axioms
+positions, `valueT1`, `ConjectureT1` and `OneFrogValues`, in Lean core only. Comparator checks that `Solution.lean` proves exactly these statements, with no axioms
 beyond `propext`, `Quot.sound` and `Classical.choice`, and that the kernel accepts it. To trust the
 result you need to read only `Challenge.lean`. The `native_decide` results are not covered. See
 [comparator/README.md](comparator/README.md).

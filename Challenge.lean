@@ -6,7 +6,7 @@ module
 # Challenge for Comparator
 
 The statements of the main theorems, proved in `Cgt/Conjecture5.lean`, `Cgt/RowA2Odd.lean`,
-`Cgt/OneFrog/Main.lean` and `Cgt/Sum/Three.lean` (imported by `Solution.lean`). Everything before the theorems is a verbatim copy of `Cgt/Statement.lean`, made
+`Cgt/OneFrog/Main.lean` (T1 and `oneFrogValues`) and `Cgt/Sum/Three.lean` (imported by `Solution.lean`). Everything before the theorems is a verbatim copy of `Cgt/Statement.lean`, made
 by `scripts/gen_challenge.py`; it uses Lean core only. See `comparator/README.md`.
 -/
 
@@ -328,6 +328,88 @@ def ThreeEmptyValues : Prop :=
 def ConjectureT1 : Prop :=
   ∀ l a b r : Nat, 1 ≤ a → l ≤ r → Equiv (tf (oneFrog l a b r)) (valueT1 l a b r)
 
+/-! ### Positions with one frog, the toads anywhere -/
+
+namespace OneFrog
+
+/-- A square other than the frog's: `true` is a toad, `false` an empty square. -/
+def cell : Bool → Cell
+  | true => T
+  | false => E
+
+/-- The position with one frog, with the squares `L` to its left (nearest the frog first) and `B`
+to its right (nearest first). Both sides may hold toads anywhere. -/
+def pos (L B : List Bool) : List Cell := (L.map cell).reverse ++ F :: B.map cell
+
+/-- Number of toads / of empty squares. -/
+def cT : List Bool → Nat
+  | [] => 0
+  | true :: X => cT X + 1
+  | false :: X => cT X
+def cE : List Bool → Nat
+  | [] => 0
+  | true :: X => cE X
+  | false :: X => cE X + 1
+
+/-- For a left side: sum over toads of the empty squares between it and the frog. -/
+def invL : List Bool → Nat
+  | [] => 0
+  | true :: X => invL X
+  | false :: X => invL X + cT X
+/-- For a right side: sum over toads of the empty squares to its right. -/
+def invB : List Bool → Nat
+  | [] => 0
+  | true :: X => invB X + cE X
+  | false :: X => invB X
+
+/-- Left's moves minus Right's moves if every toad left of the frog jumps it. -/
+def phi (L B : List Bool) : Int :=
+  ((invL L + invB B + cT L * cE B : Nat) : Int) - ((cT L + cE L : Nat) : Int)
+
+/-- Empty squares between the frog and the nearest toad on its left. -/
+def gap : List Bool → Nat
+  | false :: X => gap X + 1
+  | _ => 0
+/-- Empty squares to the left of the nearest toad on the frog's left (0 if there is none). -/
+def behind : List Bool → Nat
+  | false :: X => behind X
+  | true :: X => cE X
+  | [] => 0
+
+/-- `room L B`: the empty squares right of the frog minus the empty squares left of the nearest
+toad on the frog's left. -/
+def room (L B : List Bool) : Int := (cE B : Int) - (behind L : Int)
+
+end OneFrog
+
+open OneFrog in
+/-- **The values of one-frog positions.** For a position `pos L B` with one frog and at least one
+toad on the frog's left (`0 < cT L`), let `phi` be Left's moves minus Right's moves if every toad
+left of the frog jumps it, `room` the empty squares right of the frog minus those left of the
+nearest toad on its left, and `gap` the empty squares between that toad and the frog. Then the
+value is
+
+* `phi` if `room ≥ 2`;
+* `phi` if `room = 1` and `gap` is even, `phi + 1/2` if `room = 1` and `gap` is odd;
+* `phi + 1` if `room = 0`, `gap` is even and `phi ≥ -1`;
+* `(phi + 1)∗` if `room = 0`, `gap` is odd and `phi ≥ 0`, and `∗` if moreover there is only one
+  toad left of the frog and `phi = -1`.
+
+When `room ≥ 1`, `phi ≥ 0`, which is part of the statement, so the conversions `Int.toNat` below
+lose nothing. The positions `□ˡ Tᵃ □ᵇ F □ʳ` of Conjecture T1 are the case where every toad is left
+of the frog and in one block. -/
+def OneFrogValues : Prop :=
+  ∀ L B : List Bool, 0 < cT L →
+    (1 ≤ room L B → 0 ≤ phi L B) ∧
+    (2 ≤ room L B → Equiv (tf (pos L B)) (int (phi L B).toNat)) ∧
+    (room L B = 1 → gap L % 2 = 0 → Equiv (tf (pos L B)) (int (phi L B).toNat)) ∧
+    (room L B = 1 → gap L % 2 = 1 → Equiv (tf (pos L B)) (half (phi L B).toNat)) ∧
+    (room L B = 0 → gap L % 2 = 0 → -1 ≤ phi L B →
+      Equiv (tf (pos L B)) (int (phi L B + 1).toNat)) ∧
+    (room L B = 0 → gap L % 2 = 1 → 0 ≤ phi L B →
+      Equiv (tf (pos L B)) (starN (phi L B + 1).toNat)) ∧
+    (cT L = 1 → room L B = 0 → gap L % 2 = 1 → phi L B = -1 → Equiv (tf (pos L B)) (starN 0))
+
 end Cgt
 
 /-! ## Main theorems -/
@@ -352,6 +434,12 @@ theorem exactValuesA2 : ExactValuesA2 := by
 /-- **Thanatipanonda's Conjecture T1.** The value of `□ˡ Tᵃ □ᵇ F □ʳ` for every `a ≥ 1` and
 `l ≤ r` is `valueT1 l a b r`. -/
 theorem conjectureT1 : ConjectureT1 := by
+  sorry
+
+/-- **The values of one-frog positions**, with the toads anywhere: `phi`, `phi + 1/2`, `phi + 1` or
+`(phi + 1)∗` according to `room` and the parity of `gap` (see `OneFrogValues`). Conjecture T1 is a
+case. -/
+theorem oneFrogValues : OneFrogValues := by
   sorry
 
 /-- **Three empty squares.** `Tᵃ □³ Fᵇ = {a - b | a - b}` for all `a, b ≥ 4` (Thanatipanonda). -/

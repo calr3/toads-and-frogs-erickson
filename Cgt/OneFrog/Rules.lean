@@ -26,8 +26,6 @@ open Cell TF Game
 /-- The value of the one-frog position `pos L B`. -/
 def V (L B : List Bool) : Game := tf (pos L B)
 
-/-- `room L B = D`: empty squares right of the frog minus empty squares left of the nearest toad. -/
-def room (L B : List Bool) : Int := (cE B : Int) - (behind L : Int)
 
 /-- Left can move from `pos L B` to `pos L₁ B₁`. -/
 def LM (L B L₁ B₁ : List Bool) : Prop :=

@@ -11,12 +11,13 @@ trusted statement:
   (`Conjecture5`), the cases left open here (`OpenCases`: `a ≥ 3`, `b ≥ 4`, `2a + b ≥ 13`),
   Thanatipanonda's Conjecture T2 (`valueA2`, `ExactValuesA2`), and his Conjecture T1: the numbers
   `n`, `n + ½` and `n∗` as games (`Game.int`, `half`, `starN`), the positions `□ˡTᵃ□ᵇF□ʳ`
-  (`oneFrog`), and `valueT1`, `ConjectureT1`; and, for three empty squares with unequal sides,
+  (`oneFrog`), and `valueT1`, `ConjectureT1`; one-frog positions with the toads anywhere
+  (`OneFrog.pos`, with the counts `cT`, `cE`, `phi`, `gap`, `room`) and `OneFrogValues`; and, for three empty squares with unequal sides,
   integers of either sign and `{n | n}` (`Game.zint`, `starZ`), the positions `Tᵃ□ᵏFᵇ`
   (`unequal`), and `ThreeEmptyValues`.
 * `Solution.lean` imports `Cgt.Conjecture5`, `Cgt.RowA2Odd`, `Cgt.OneFrog.Main` and
   `Cgt.Sum.Three`, which prove them.
-* `comparator.json` (repository root) lists the five theorems and permits only `propext`, `Quot.sound` and
+* `comparator.json` (repository root) lists the six theorems and permits only `propext`, `Quot.sound` and
   `Classical.choice`:
   * `Cgt.conjecture5_of_openCases : OpenCases → Conjecture5`: every case outside `OpenCases` is
     proved;
@@ -24,6 +25,9 @@ trusted statement:
   * `Cgt.exactValuesA2 : ExactValuesA2`: `TT□ᵇFF = ∗` if `2 ≤ b ≤ 4` or `b ≡ 1 (mod 6)`, and `0`
     otherwise;
   * `Cgt.conjectureT1 : ConjectureT1`: `□ˡTᵃ□ᵇF□ʳ = valueT1 l a b r` for every `a ≥ 1`, `l ≤ r`;
+  * `Cgt.oneFrogValues : OneFrogValues`: the value of every one-frog position with a toad left of
+    the frog, the toads anywhere: `phi`, `phi + ½`, `phi + 1` or `(phi + 1)∗` according to `room`
+    and the parity of `gap` (T1 is a case);
   * `Cgt.threeEmptyValues : ThreeEmptyValues`: `Tᵃ□³Fᵇ = {a − b | a − b}` for all `a, b ≥ 4`.
 
 Comparator checks three things. The declarations in the theorem statements, and everything they

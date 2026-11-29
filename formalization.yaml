@@ -6,9 +6,13 @@ project:
   name: "Toads and Frogs: Thanatipanonda's Conjectures T1 and T2, and partial progress on Erickson's Conjecture 5"
   description: >-
     A self-contained Lean 4 development (Lean core only, no Mathlib) of short partizan games and
-    the game Toads and Frogs, with five theorems checked by Comparator. (1) Thanatipanonda's
-    Conjecture T1: the value of every one-frog position □ˡTᵃ□ᵇF□ʳ with a ≥ 1 and l ≤ r is given by
-    an explicit formula in l, a, b, r (Erickson had proved the cases l = r = 0 and b = 0).
+    the game Toads and Frogs, with six theorems checked by Comparator. (1) The values of positions
+    with one frog and the toads anywhere (with at least one toad left of the frog): the value is
+    phi, phi + 1/2, phi + 1 or (phi + 1)∗, where phi counts Left's moves minus Right's if every toad
+    left of the frog jumps it, according to the empty squares on either side of the nearest toad
+    and the parity of the gap between that toad and the frog. Its special case □ˡTᵃ□ᵇF□ʳ with
+    a ≥ 1 and l ≤ r is Thanatipanonda's Conjecture T1, which is also stated and proved as an
+    explicit formula in l, a, b, r (Erickson had proved the cases l = r = 0 and b = 0).
     (2) Thanatipanonda's Conjecture T2: TT□ᵇFF = ∗ if 2 ≤ b ≤ 4 or b ≡ 1 (mod 6), and 0
     otherwise, for every b (previously computed for b ≤ 103). (3) Partial progress on Erickson's
     Conjecture 5 (1996), that the starting position Tᵃ□ᵇFᵃ is infinitesimal for every (a, b) other
@@ -107,9 +111,11 @@ related_formalizations:
 
 status:
   scope: >-
-    Comparator checks five theorems, stated in Challenge.lean in Lean core only:
-    not_infinitesimal_3_2, conjecture5_of_openCases, exactValuesA2, conjectureT1 and
-    threeEmptyValues. Erickson's Conjecture 5 is not proved: conjecture5_of_openCases only shows
+    Comparator checks six theorems, stated in Challenge.lean in Lean core only:
+    not_infinitesimal_3_2, conjecture5_of_openCases, exactValuesA2, conjectureT1, oneFrogValues
+    and threeEmptyValues. oneFrogValues covers the one-frog positions with a toad left of the frog
+    and room ≥ 1, or room = 0 with phi ≥ -1 (gap even) or phi ≥ 0 (gap odd, plus phi = -1 with a
+    single toad on the left); other one-frog positions are not covered. Erickson's Conjecture 5 is not proved: conjecture5_of_openCases only shows
     that it follows from the cases OpenCases (a ≥ 3, b ≥ 4, 2a + b ≥ 13). Results whose proofs use
     native_decide (the column b = 4 and its exact values, and T⁶□¹²F⁶ being neither 0 nor ∗) and the
     machine-generated certificates for single cases (3, 7) to (3, 12), (4, 5) and others are in the
@@ -181,6 +187,16 @@ alignment:
       module: "Cgt.OneFrog.Main"
       status: "proved"
       note: "With the value 0 for TᵃF, where the printed formula is wrong (see fidelity)."
+    - source: "Generalisation of Thanatipanonda 2011, Conjecture T1 (one-frog positions, toads anywhere)"
+      lean: "Cgt.oneFrogValues"
+      module: "Cgt.OneFrog.Main"
+      status: "proved"
+      note: >-
+        Not stated as a theorem in the sources found (docs/LITERATURE.md); for boards with at
+        most five empty squares the values were known from Thanatipanonda's finite-state results.
+        conjectureT1 is derived from it. Its hypotheses
+        exclude one-frog positions with no toad left of the frog, room < 0, and room = 0 with phi
+        below the bounds stated.
     - source: "Thanatipanonda 2008, Theorem 5.6.1; preprint of Thanatipanonda 2011, Theorem D.3"
       lean: "Cgt.threeEmptyValues"
       module: "Cgt.Sum.Three"

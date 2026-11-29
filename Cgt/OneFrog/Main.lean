@@ -9,7 +9,8 @@ public import Cgt.OneFrog.Exception
 
 `conjectureT1 : ConjectureT1` (stated in `Cgt/Statement.lean`): the value of `□ˡ Tᵃ □ᵇ F □ʳ` for
 every `a ≥ 1` and `l ≤ r`, assembled from the cases in `Cgt/OneFrog/T1.lean` and
-`Cgt/OneFrog/Exception.lean`.
+`Cgt/OneFrog/Exception.lean`; and `oneFrogValues : OneFrogValues`, the general theorem on one-frog
+positions with the toads anywhere (`Cgt/OneFrog/T1.lean`), of which T1 is a case.
 -/
 
 namespace Cgt
@@ -76,5 +77,14 @@ theorem conjectureT1 : ConjectureT1 := by
             apply Classical.byContradiction
             intro ha0
             exact hex ⟨this.1, this.2, by omega⟩
+
+/-- **The values of one-frog positions**, with the toads anywhere (see `OneFrogValues`). -/
+theorem oneFrogValues : OneFrogValues := by
+  intro L B hT
+  refine ⟨fun h => ?_, value_room_ge_two hT, value_room_one_even hT, value_room_one_odd hT,
+    value_room_zero_even hT, value_room_zero_odd hT, value_one_toad_odd⟩
+  have hB : 1 ≤ cE B := by unfold room at h; omega
+  have := phi_ge (L := L) (B := B) hT hB
+  omega
 
 end Cgt

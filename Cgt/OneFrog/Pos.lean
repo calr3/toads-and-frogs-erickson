@@ -16,47 +16,8 @@ namespace OneFrog
 
 open Cell TF
 
-def cell : Bool → Cell
-  | true => T
-  | false => E
-
-/-- The position with squares `L` to the left of the frog (nearest first) and `B` to its right. -/
-def pos (L B : List Bool) : List Cell := (L.map cell).reverse ++ F :: B.map cell
-
-/-- Number of toads / of empty squares. -/
-def cT : List Bool → Nat
-  | [] => 0
-  | true :: X => cT X + 1
-  | false :: X => cT X
-def cE : List Bool → Nat
-  | [] => 0
-  | true :: X => cE X
-  | false :: X => cE X + 1
-
-/-- For a left side: sum over toads of the empty squares between it and the frog. -/
-def invL : List Bool → Nat
-  | [] => 0
-  | true :: X => invL X
-  | false :: X => invL X + cT X
-/-- For a right side: sum over toads of the empty squares to its right. -/
-def invB : List Bool → Nat
-  | [] => 0
-  | true :: X => invB X + cE X
-  | false :: X => invB X
-
-/-- Left's moves minus Right's moves if every toad left of the frog jumps it. -/
-def phi (L B : List Bool) : Int :=
-  ((invL L + invB B + cT L * cE B : Nat) : Int) - ((cT L + cE L : Nat) : Int)
-
-/-- Empty squares between the frog and the nearest toad on its left. -/
-def gap : List Bool → Nat
-  | false :: X => gap X + 1
-  | _ => 0
-/-- Empty squares to the left of the nearest toad on the frog's left (0 if there is none). -/
-def behind : List Bool → Nat
-  | false :: X => behind X
-  | true :: X => cE X
-  | [] => 0
+/- `cell`, `pos`, `cT`, `cE`, `invL`, `invB`, `phi`, `gap` and `behind` are defined in
+`Cgt/Statement.lean`, where they state `OneFrogValues`. -/
 
 @[simp] theorem gap_nil : gap [] = 0 := rfl
 @[simp] theorem gap_true (X : List Bool) : gap (true :: X) = 0 := rfl

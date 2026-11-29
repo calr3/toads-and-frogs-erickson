@@ -29,6 +29,7 @@ from bounds import phi
 sys.setrecursionlimit(1000000)
 GRID = 3
 NEED = False  # NEED=1 in the environment: accept uncovered one-frog / one-toad claims with a reservoir, at a high cost, and list them
+NEED2 = False     # NEED2=1: accept two-frog parts with a toad reservoir (and the mirror image) as unproved leaves, and list them
 LOOSEFIT = False  # LOOSEFIT=1: Blocking Rule parts may take a linear upper bound that is not exact at small x, y
 FAILMAX = 25      # failures() stops after this many claims (the search can be very large)
 HAND = set()      # (template, (sx, sy, k)) accepted without a plan
@@ -115,6 +116,8 @@ def leaf(t, b, conds):
     if not ps: return ('EMPTY',)
     if c is not None and d is not None: return None
     s1 = inst(t, 1, 1)
+    if NEED2 and ((d is None and c is not None and s1.count('F') == 2) or (c is None and d is not None and s1.count('T') == 2)):
+        return ('NEED2',)
     if s1.count('F') == 0 or s1.count('T') == 0: return ('PURE',)
     if s1.count('F') == 1 and d is None:
         if all(dead(inst(t, x, y)) for x, y in ps): return ('DEAD',)
@@ -159,7 +162,7 @@ def cost(t, kind, b, conds):
     c, M, d = t
     if kind == 'int':
         lf = leaf(t, b, conds)
-        if lf and lf[0] != 'NEED': return (1, lf)
+        if lf and lf[0] not in ('NEED', 'NEED2'): return (1, lf)
         if lf: return (40, lf)
         best = (BIG, None)
         for Xt, Yt in splits(t):
@@ -238,7 +241,7 @@ def failures(t, kind, b, conds, depth=0, seen=None, out=None):
 
 if __name__ == '__main__':
     import os
-    NEED = bool(os.environ.get('NEED')); LOOSEFIT = bool(os.environ.get('LOOSEFIT'))
+    NEED = bool(os.environ.get('NEED')); LOOSEFIT = bool(os.environ.get('LOOSEFIT')); NEED2 = bool(os.environ.get('NEED2'))
     a = sys.argv[1:]
     c = None if a[0] == '-' else int(a[0]); M = a[1]; d = None if a[2] == '-' else int(a[2])
     kind = a[3]; k = int(a[4])
@@ -254,5 +257,5 @@ if __name__ == '__main__':
     for p in nodes.values(): kinds[p[0]] = kinds.get(p[0], 0) + 1
     print(f'plan size {r[0]}; distinct claims {len(nodes)}: {kinds}')
     for key, p in nodes.items():
-        if p[0] in ('NEED', 'HAND'): print('  leaf', p, tname(key[0]), '<=', bname(key[2]))
+        if p[0] in ('NEED', 'NEED2', 'HAND'): print('  leaf', p, tname(key[0]), '<=', bname(key[2]))
     pickle.dump(nodes, open('/tmp/t3/plan.pkl', 'wb'))

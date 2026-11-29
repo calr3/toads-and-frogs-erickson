@@ -13,12 +13,20 @@ import re
 import sys
 
 IMPORT = re.compile(r'(?:public |meta |private )*import\s+\S+\s*$')
-NATIVE = re.compile(r'^\s*(?:.*:= by )?native_decide\b', re.M)
+NATIVE = re.compile(r'\bnative_decide\b')
+
+
+def uses_native_decide(text: str) -> bool:
+    """Whether `native_decide` occurs outside comments (block comments do not nest here)."""
+    code = re.sub(r'/-.*?-/', '', text, flags=re.S)
+    code = re.sub(r'--[^\n]*', '', code)
+    code = re.sub(r'"(?:[^"\\]|\\.)*"', '', code)
+    return bool(NATIVE.search(code))
 
 
 def add_meta_imports(text: str) -> str:
     """After each `public import X`, add `meta import X` if the file calls `native_decide`."""
-    if not NATIVE.search(text):
+    if not uses_native_decide(text):
         return text
     lines = text.split('\n')
     have = {l.split()[-1] for l in lines if l.startswith('meta import ')}

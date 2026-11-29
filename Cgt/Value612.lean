@@ -1,6 +1,7 @@
 module
 
 public import Cgt.Tab.V612Checks
+meta import Cgt.Tab.V612Checks
 
 @[expose] public section
 

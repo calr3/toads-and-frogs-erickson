@@ -1,15 +1,25 @@
 module
 
 public import Cgt.Col.SoundStar
+meta import Cgt.Col.SoundStar
 public import Cgt.Col.B4SCheck0
+meta import Cgt.Col.B4SCheck0
 public import Cgt.Col.B4SCheck1
+meta import Cgt.Col.B4SCheck1
 public import Cgt.Col.B4SCheck2
+meta import Cgt.Col.B4SCheck2
 public import Cgt.Col.B4SCheck3
+meta import Cgt.Col.B4SCheck3
 public import Cgt.Col.B4SCheck4
+meta import Cgt.Col.B4SCheck4
 public import Cgt.Col.B4SCheck5
+meta import Cgt.Col.B4SCheck5
 public import Cgt.Col.B4SCheck6
+meta import Cgt.Col.B4SCheck6
 public import Cgt.Col.B4SCheck7
+meta import Cgt.Col.B4SCheck7
 public import Cgt.Col.B4SCheck8
+meta import Cgt.Col.B4SCheck8
 
 @[expose] public section
 

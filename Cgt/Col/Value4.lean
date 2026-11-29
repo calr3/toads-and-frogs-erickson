@@ -1,9 +1,13 @@
 module
 
 public import Cgt.Col.B4SChecks
+meta import Cgt.Col.B4SChecks
 public import Cgt.Col.B4
+meta import Cgt.Col.B4
 public import Cgt.Col.Wit
+meta import Cgt.Col.Wit
 public import Cgt.Col.RuleF2
+meta import Cgt.Col.RuleF2
 
 @[expose] public section
 

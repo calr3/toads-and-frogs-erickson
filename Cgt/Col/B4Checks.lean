@@ -1,14 +1,23 @@
 module
 
 public import Cgt.Col.Sound
+meta import Cgt.Col.Sound
 public import Cgt.Col.B4Check0
+meta import Cgt.Col.B4Check0
 public import Cgt.Col.B4Check1
+meta import Cgt.Col.B4Check1
 public import Cgt.Col.B4Check2
+meta import Cgt.Col.B4Check2
 public import Cgt.Col.B4Check3
+meta import Cgt.Col.B4Check3
 public import Cgt.Col.B4Check4
+meta import Cgt.Col.B4Check4
 public import Cgt.Col.B4Check5
+meta import Cgt.Col.B4Check5
 public import Cgt.Col.B4Check6
+meta import Cgt.Col.B4Check6
 public import Cgt.Col.B4Check7
+meta import Cgt.Col.B4Check7
 
 @[expose] public section
 

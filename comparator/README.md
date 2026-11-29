@@ -76,7 +76,20 @@ differ from `Cgt/Statement.lean`. The lemmas that the definitions use are theref
 
 ## Status
 
-`./scripts/verify-comparator.sh` on 2026-11-28, after the port to the module system (Lean
+On 2026-11-29, with the six theorems (adding `oneFrogValues`), `lake comparator` with the Lean
+kernel and NanoDa (con-ron left out, for the reason below) accepted the solution in 38 minutes, on
+the same machine:
+
+```
+nanoda kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!
+```
+
+The full `./scripts/verify-comparator.sh`, with con-ron, remains to be run on a machine with more
+memory.
+
+Earlier, `./scripts/verify-comparator.sh` on 2026-11-28, after the port to the module system (Lean
 `v4.36.0-rc2`, `bwrap` 0.9.0, 4 cores, 15 GB of memory, 46 minutes in all):
 
 ```

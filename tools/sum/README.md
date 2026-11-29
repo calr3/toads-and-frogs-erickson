@@ -5,6 +5,7 @@ Positions are strings such as `TT.TTF.F`.
 
 | Tool | What it does |
 | --- | --- |
+| `cgtcore.cpp` | The exact comparisons of `explore.py` in C++ (about 5 times faster on the three-empty-squares plan, same results). Build with `g++ -O2 -shared -fPIC -o cgtcore.so cgtcore.cpp`; `explore.py` loads it when present (`PURE_PYTHON=1` keeps the Python versions). |
 | `explore.py` | Exact `le_int(p, n)`, `ge_int(p, n)`, `le_star(p, n)` for any position and any integer `n`, by Conway's one-step rules; `ub`, `lb` (least and greatest integer bounds); `node` prints how each Left move of a family can be answered. |
 | `plan.py POSITION star\|int N` | The smallest proof tree for one concrete position, with Blocking Rule leaves. |
 | `tplan.py C M D star\|int K` | The same for a family `T^(x+C) M F^(y+D)`, uniformly in `x, y ≥ 0` (`-` for no reservoir). Leaves must be things already proved: positions of one colour, a dead frog, or a bound of the one-frog theorem (`Cgt/OneFrog`). `NEED=1` also accepts other one-frog or one-toad claims, at a high cost, and lists them: these have to be proved by hand. |

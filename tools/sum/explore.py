@@ -49,6 +49,21 @@ def le_star(p, n):
     """value(p) <= {n | n}"""
     if ge_int(p, n): return False
     return all(le_int(q, n) or any(le_star(r, n) for r in rm(q)) for q in lm(p))
+# The C++ core (cgtcore.cpp), when built, replaces the three functions above; same results, much
+# faster. PURE_PYTHON=1 in the environment keeps the Python versions.
+import os as _os, ctypes as _ct
+_so = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'cgtcore.so')
+if _os.path.exists(_so) and not _os.environ.get('PURE_PYTHON'):
+    _lib = _ct.CDLL(_so)
+    for _f in ('c_le_int', 'c_ge_int', 'c_le_star'):
+        getattr(_lib, _f).argtypes = [_ct.c_char_p, _ct.c_int]
+    py_le_int, py_ge_int, py_le_star = le_int, ge_int, le_star
+    @lru_cache(maxsize=None)
+    def le_int(p, n): return bool(_lib.c_le_int(p.encode(), n))
+    @lru_cache(maxsize=None)
+    def ge_int(p, n): return bool(_lib.c_ge_int(p.encode(), n))
+    @lru_cache(maxsize=None)
+    def le_star(p, n): return bool(_lib.c_le_star(p.encode(), n))
 def ub(p):
     n = -60
     while not le_int(p, n): n += 1

@@ -869,3 +869,24 @@ the method is new here.
     which the planner does not do. [T11b] takes these leaves from the finite-state library.
   * *Four empty squares*: the Python engine is too slow for the grid of `Tˣ⁺⁶□⁴Fʸ⁺⁶`; not decided.
 
+
+## 23. Two quick checks: Left's first move, and five empty squares (`tools/checks/`)
+
+* **Left's first move is not `≤ 0` in general.** Left has one move from `Tᵃ□ᵇFᵃ`; if the result
+  `Tᵃ⁻¹□T□ᵇ⁻¹Fᵃ` is `≤ 0`, the start is infinitesimal (§1). `firstmove.cpp` (exact normal play):
+
+  | `a` | `b` with `Tᵃ⁻¹□T□ᵇ⁻¹Fᵃ ≤ 0` (checked range) |
+  | --- | --- |
+  | 2 | every `b` from 2 to 22 |
+  | 3 | 4 and every `b` from 6 to 20 (§10, §16–18) |
+  | 4 | 8, 9, 10 and 12 to 18; not 11 (checked 1–18) |
+  | 5 | 7, 9, 11; not 8, 10, 12, 13 (checked 1–13) |
+
+  So for `a ≥ 4` Right needs a reply to Left's first move, even on long boards, and the
+  reduction of the row `a = 3` to one normal-play claim has no analogue for larger `a`.
+* **The unequal-sides formula fails at five empty squares.** With the padding of §21,
+  `eqstar.cpp` checks `Tᵃ□ᵏFᵇ = {a − b | a − b}` exactly. It reproduces `k = 3` (`4 ≤ b ≤ a ≤ 6`)
+  and `k = 4` (`5 ≤ b ≤ a ≤ 7`). For `k = 5` it holds on the diagonal `a = b = 5, …, 8` but fails
+  at `(6, 5)`, `(7, 5)`, `(7, 6)`, `(8, 5)`, `(8, 6)` and `(8, 7)`. So the planner of §22 cannot
+  attack the column `b = 5` with targets `{x − y + k | x − y + k}`: it needs the true values of
+  `Tᵃ□⁵Fᵇ` with `a ≠ b`, or a one-parameter (diagonal) version.

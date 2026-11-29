@@ -29,6 +29,8 @@ from bounds import phi
 sys.setrecursionlimit(1000000)
 GRID = 3
 NEED = False  # NEED=1 in the environment: accept uncovered one-frog / one-toad claims with a reservoir, at a high cost, and list them
+RSPLIT = False    # RSPLIT=1: a reservoir may run out; a claim with c = 0 (or d = 0) splits into x = 0 and x = x' + 1
+MAXM = 20         # with RSPLIT, the longest middle part allowed
 NEED2 = False     # NEED2=1: accept two-frog parts with a toad reservoir (and the mirror image) as unproved leaves, and list them
 LOOSEFIT = False  # LOOSEFIT=1: Blocking Rule parts may take a linear upper bound that is not exact at small x, y
 FAILMAX = 25      # failures() stops after this many claims (the search can be very large)
@@ -71,9 +73,20 @@ def rmoves(t):
     return out
 def valid(t):
     c, M, d = t
-    if c is not None and (c < 1 or M[:1] == 'T'): return False
-    if d is not None and (d < 1 or M[-1:] == 'F'): return False
+    lo = 0 if RSPLIT else 1
+    if RSPLIT and len(M) > MAXM: return False
+    if c is not None and (c < lo or M[:1] == 'T'): return False
+    if d is not None and (d < lo or M[-1:] == 'F'): return False
     return True
+
+def rsplit(t, b, conds):
+    """An exhausted reservoir (c or d = 0): the claims for x = 0 and for x = x' + 1 (or y)."""
+    c, M, d = t
+    if c == 0:
+        z = lambda e: (0, e[1], e[2]); s1 = lambda e: (e[0], e[1], e[2] + e[0])
+        return [((None, M, d), z(b), tuple(map(z, conds))), ((1, M, d), s1(b), tuple(map(s1, conds)))]
+    z = lambda e: (e[0], 0, e[2]); s1 = lambda e: (e[0], e[1], e[2] - e[1])
+    return [((c, M, None), z(b), tuple(map(z, conds))), ((c, M, 1), s1(b), tuple(map(s1, conds)))]
 
 def holds(t, kind, b, conds):
     for x, y in params(t, conds):
@@ -155,11 +168,27 @@ def splits(t):
     return out
 
 BIG = 10**9
+ACTIVE = set()    # claims being planned: a claim may not depend on itself (no circular plans)
 @lru_cache(maxsize=None)
 def cost(t, kind, b, conds):
+    key = (t, kind, b, conds)
+    if key in ACTIVE: return (BIG, None)
+    ACTIVE.add(key)
+    try: return cost1(t, kind, b, conds)
+    finally: ACTIVE.discard(key)
+def cost1(t, kind, b, conds):
     if not valid(t): return (BIG, None)
+    if conds and not params(t, conds): return (1, ('EMPTY',))
     if not holds(t, kind, b, conds): return (BIG, None)
     c, M, d = t
+    if c == 0 or d == 0:
+        parts = rsplit(t, b, conds); tot = 1
+        for (u, bu, cu) in parts:
+            cu = tuple(sorted(set(cd for cd in cu if not (cd[0] == 0 and cd[1] == 0 and cd[2] < 0))))
+            r = cost(u, kind, bu, cu)
+            if r[0] >= BIG: return (BIG, None)
+            tot += r[0]
+        return (tot, ('XSPLIT', parts))
     if kind == 'int':
         lf = leaf(t, b, conds)
         if lf and lf[0] not in ('NEED', 'NEED2'): return (1, lf)
@@ -219,6 +248,10 @@ def collect(t, kind, b, conds):
     plan = cost(t, kind, b, conds)[1]; nodes[key] = plan
     if plan[0] == 'BR':
         collect(plan[1], 'int', plan[2], ()); collect(plan[3], 'int', plan[4], ())
+    if plan[0] == 'XSPLIT':
+        for (u, bu, cu) in plan[1]:
+            cu = tuple(sorted(set(cd for cd in cu if not (cd[0] == 0 and cd[1] == 0 and cd[2] < 0))))
+            collect(u, kind, bu, cu)
     if plan[0] != 'NODE': return
     for st in plan[1]:
         if st[0] == 'direct': collect(st[2], 'int', shift(b, -1) if kind == 'int' else b, conds)
@@ -241,7 +274,7 @@ def failures(t, kind, b, conds, depth=0, seen=None, out=None):
 
 if __name__ == '__main__':
     import os
-    NEED = bool(os.environ.get('NEED')); LOOSEFIT = bool(os.environ.get('LOOSEFIT')); NEED2 = bool(os.environ.get('NEED2'))
+    NEED = bool(os.environ.get('NEED')); LOOSEFIT = bool(os.environ.get('LOOSEFIT')); NEED2 = bool(os.environ.get('NEED2')); RSPLIT = bool(os.environ.get('RSPLIT')); MAXM = int(os.environ.get('MAXM', MAXM))
     a = sys.argv[1:]
     c = None if a[0] == '-' else int(a[0]); M = a[1]; d = None if a[2] == '-' else int(a[2])
     kind = a[3]; k = int(a[4])

@@ -29,6 +29,7 @@ from bounds import phi
 sys.setrecursionlimit(1000000)
 GRID = 3
 NEED = False  # NEED=1 in the environment: accept uncovered one-frog / one-toad claims with a reservoir, at a high cost, and list them
+LOOSEFIT = False  # LOOSEFIT=1: Blocking Rule parts may take a linear upper bound that is not exact at small x, y
 FAILMAX = 25      # failures() stops after this many claims (the search can be very large)
 HAND = set()      # (template, (sx, sy, k)) accepted without a plan
 
@@ -135,10 +136,15 @@ def leaf(t, b, conds):
     return None
 
 def fit(f, has):
+    """A linear upper bound a*v + b0 of f on the grid: exact if f is linear there; otherwise
+    (LOOSEFIT=1) the slope of the last two points and the least offset that covers every point."""
     if not has: return (0, f(0))
     pts = [(v, f(v)) for v in range(GRID + 1)]
     a = pts[1][1] - pts[0][1]; b0 = pts[0][1]
-    return (a, b0) if all(w == a * v + b0 for v, w in pts) else None
+    if all(w == a * v + b0 for v, w in pts): return (a, b0)
+    if not LOOSEFIT: return None
+    a = pts[-1][1] - pts[-2][1]
+    return (a, max(w - a * v for v, w in pts))
 def splits(t):
     c, M, d = t; out = []
     for i in range(len(M) - 1):
@@ -232,7 +238,7 @@ def failures(t, kind, b, conds, depth=0, seen=None, out=None):
 
 if __name__ == '__main__':
     import os
-    NEED = bool(os.environ.get('NEED'))
+    NEED = bool(os.environ.get('NEED')); LOOSEFIT = bool(os.environ.get('LOOSEFIT'))
     a = sys.argv[1:]
     c = None if a[0] == '-' else int(a[0]); M = a[1]; d = None if a[2] == '-' else int(a[2])
     kind = a[3]; k = int(a[4])

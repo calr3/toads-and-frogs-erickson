@@ -139,5 +139,5 @@ def main():
     print(f'{nn} generated lemmas, {nlib} library leaves; last lemma {names[seq[-1]]}')
 
 if __name__ == '__main__':
-    tplan.NEED = bool(os.environ.get('NEED'))
+    tplan.NEED = bool(os.environ.get('NEED')); tplan.LOOSEFIT = bool(os.environ.get('LOOSEFIT'))
     main()

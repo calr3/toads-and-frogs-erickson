@@ -867,7 +867,7 @@ the method is new here.
     is used without limit, and the stuck claims are positions such as `Tˣ⁺¹..F.FTTTTTF`. A proof
     needs induction on `x` with dead pieces removed (the symbolic finite-state method of [TZ07]),
     which the planner does not do. [T11b] takes these leaves from the finite-state library.
-  * *Four empty squares*: the Python engine is too slow for the grid of `Tˣ⁺⁶□⁴Fʸ⁺⁶`; not decided.
+  * *Four empty squares*: no plan, see §24.
 
 
 ## 23. Two quick checks: Left's first move, and five empty squares (`tools/checks/`)
@@ -890,3 +890,33 @@ the method is new here.
   at `(6, 5)`, `(7, 5)`, `(7, 6)`, `(8, 5)`, `(8, 6)` and `(8, 7)`. So the planner of §22 cannot
   attack the column `b = 5` with targets `{x − y + k | x − y + k}`: it needs the true values of
   `Tᵃ□⁵Fᵇ` with `a ≠ b`, or a one-parameter (diagonal) version.
+
+## 24. Four empty squares with the planner of §22: no plan (`tools/sum/`)
+
+An attempt at `Tᵃ□⁴Fᵇ = {a − b | a − b}` for `a, b ≥ 6` (open, [T11b]); its diagonal is the column
+`b = 4` of Conjecture 5 without `native_decide`. No plan was found.
+
+* **Speed.** `cgtcore.cpp` does the exact comparisons of `explore.py` in C++. The plan of §22
+  (`NEED=1 tplan.py 5 ... 5 star 0`) is unchanged and takes 25 s instead of 2 min 20 s. The family
+  `Tˣ⁺⁶□⁴Fʸ⁺⁶` is then decided in about 2.5 minutes.
+* **First run: no plan.** Every deepest stuck claim has the toad reservoir down to `T^(x+1)` and
+  frogs in front of it, e.g. `T^(x+1) ..F.TFTTTTFF. F^(y+2) ≤ x − y − 2`. Left's reservoir move
+  would leave `c = 0`, which templates do not allow. Deeper reservoirs (`c = d = 8`) only move the
+  floor (and ran out of memory).
+* **Blocking Rule parts are not the cure.** That claim splits at `FF` into
+  `T^(x+1)..F.TFTTTT ≤ x` (true; its least bound is `x` for `x ≥ 1` and `−1` at `x = 0`, so the
+  exact linear fit of §22 rejected it; `LOOSEFIT=1` now accepts such bounds) and `.F^(y+2)`.
+  But the left part has two frogs and the same reservoir problem. With two-frog parts accepted
+  as unproved leaves (`NEED2=1`), the stuck claims become positions with no `FF` at all.
+* **A reservoir case split (`RSPLIT=1`).** A claim with `c = 0` splits into `x = 0` and
+  `x = x′ + 1` (`c = 1` again), likewise for `d`; middle parts are capped at `MAXM` cells and side
+  conditions at `MAXCONDS`, and a claim may not depend on itself. For three empty squares this
+  gives a plan with one hand claim instead of two (130 claims, 5 splits, 1 minute). For four: no
+  plan with `MAXM = 13`; with 16 the run ran out of memory (15 GB). The stuck claims now sit at the
+  cap, with toad blocks of five or six in the middle (`T^x ..FTTTTTFT.F. F^(y+3)`): Left drains
+  the reservoir into the middle, and the block grows with `x`.
+* **Reading.** For four empty squares a plan needs a *second* symbolic run (the toad block in
+  the middle), i.e. templates with more than two parameters, or induction on `x` with dead
+  pieces removed, the symbolic finite-state method of [TZ07]. This is the obstacle already met
+  for the upper bound of Erickson 7.3 (§22), not a lack of speed. The Lean generator (`gen.py`)
+  does not yet emit `RSPLIT` or `LOOSEFIT` plans.

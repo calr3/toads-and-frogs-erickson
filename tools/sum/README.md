@@ -17,3 +17,10 @@ The three-empty-squares proof is
 
 (261 generated lemmas and 68 library leaves, two of them proved by hand). A plan is tested on a
 grid of `x, y ≤ 3`; that it holds for all `x, y` is what Lean checks.
+
+Experimental options of `tplan.py` (environment): `LOOSEFIT=1` (Blocking Rule parts may take a
+linear upper bound that is not exact at small `x`, `y`), `NEED2=1` (accept two-frog parts with a
+toad reservoir, and their mirror images, as unproved leaves), `RSPLIT=1` with `MAXM`, `MAXCONDS`
+(a reservoir may run out: the claim splits into `x = 0` and `x = x′ + 1`), `FAILMAX` in the source
+(how many unplanned claims to list). `gen.py` does not yet turn `RSPLIT` or `LOOSEFIT` plans into
+Lean. See `docs/RESEARCH_NOTES.md` §24.

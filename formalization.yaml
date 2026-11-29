@@ -4,25 +4,14 @@ version: "v0.4"
 
 project:
   name: "Toads and Frogs: Thanatipanonda's Conjectures T1 and T2, and partial progress on Erickson's Conjecture 5"
-  description: >-
-    A self-contained Lean 4 development (Lean core only, no Mathlib) of short partizan games and
-    the game Toads and Frogs, with six theorems checked by Comparator. (1) The values of positions
-    with one frog and the toads anywhere (with at least one toad left of the frog): the value is
-    phi, phi + 1/2, phi + 1 or (phi + 1)∗, where phi counts Left's moves minus Right's if every toad
-    left of the frog jumps it, according to the empty squares on either side of the nearest toad
-    and the parity of the gap between that toad and the frog. Its special case □ˡTᵃ□ᵇF□ʳ with
-    a ≥ 1 and l ≤ r is Thanatipanonda's Conjecture T1, which is also stated and proved as an
-    explicit formula in l, a, b, r (Erickson had proved the cases l = r = 0 and b = 0).
-    (2) Thanatipanonda's Conjecture T2: TT□ᵇFF = ∗ if 2 ≤ b ≤ 4 or b ≡ 1 (mod 6), and 0
-    otherwise, for every b (previously computed for b ≤ 103). (3) Partial progress on Erickson's
-    Conjecture 5 (1996), that the starting position Tᵃ□ᵇFᵃ is infinitesimal for every (a, b) other
-    than (3, 2): it is proved for a ≤ 2, for b ≤ 3, and whenever 2a + b ≤ 12, so the conjecture is
-    reduced to the open cases a ≥ 3, b ≥ 4, 2a + b ≥ 13; the conjecture itself remains open.
-    (4) The exception is genuine: TTT□□FFF is not infinitesimal. (5) A machine-checked proof of
-    Thanatipanonda's theorem Tᵃ□³Fᵇ = {a − b | a − b} for all a, b ≥ 4, previously proved by hand.
-    Further results in the repository (the column b = 4 of Conjecture 5 and its exact values, and a
-    counterexample to Thanatipanonda's Conjecture T4) use native_decide and are not part of this
-    Comparator check.
+    description: >-
+			Theorems regarding the game Toads and Frogs, a partizan game studied in combinatorial game theory (CGT), resolving some open conjectures.
+			(1) Thanatipanonda's Conjecture T1: the value of every one-frog position □ˡTᵃ□ᵇF□ʳ with a ≥ 1 and l ≤ r is given by an explicit formula.
+			(2) Thanatipanonda's Conjecture T2: TT□ᵇFF = ∗ if 2 ≤ b ≤ 4 or b ≡ 1 (mod 6), and 0 otherwise, for every b.
+			(3) Partial progress on Erickson's Conjecture 5 (1996), that the starting position Tᵃ□ᵇFᵃ is infinitesimal for every (a, b) other
+				than (3, 2): it is proved for a ≤ 2, for b ≤ 3, and whenever 2a + b ≤ 12, so the conjecture is reduced to the open cases a ≥ 3, b ≥ 4, 2a + b ≥ 13.
+			(4) Validation that Erickson's (3, 2) exception is required: TTT□□FFF is not infinitesimal.
+			(5) Formalization of Thanatipanonda's theorem Tᵃ□³Fᵇ = {a − b | a − b} for all a, b ≥ 4.
   authors:
     - "Charlie Reams"
   license: "MIT"

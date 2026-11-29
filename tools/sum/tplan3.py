@@ -30,6 +30,7 @@ GRID = int(os.environ.get('GRID', 3))
 GK = int(os.environ.get('GK', 4))
 MAXV = int(os.environ.get('MAXV', 3))
 MAXR = int(os.environ.get('MAXR', 14))
+MAXC = int(os.environ.get('MAXC', 18))     # most concrete cells (constants included) in a template
 NEED = bool(os.environ.get('NEED'))
 BIG = 10**9
 
@@ -164,7 +165,7 @@ def solve(t, kind, b, conds):
     if key in active:
         if dec[0] > active[key]: return (1, (key, ('IH',)), frozenset([key]))
         return (BIG, None, frozenset())
-    if len(t) > MAXR or nvars(t) > MAXV: return (BIG, None, frozenset())
+    if len(t) > MAXR or nvars(t) > MAXV or sum(c for _, _, c in t) > MAXC: return (BIG, None, frozenset())
     stats['calls'] += 1
     if stats['calls'] % 2000 == 0: print('progress', stats['calls'], 'memo', len(memo), 'depth', len(active), file=sys.stderr, flush=True)
     active[key] = dec[0]

@@ -30,6 +30,7 @@ sys.setrecursionlimit(1000000)
 GRID = 3
 NEED = False  # NEED=1 in the environment: accept uncovered one-frog / one-toad claims with a reservoir, at a high cost, and list them
 RSPLIT = False    # RSPLIT=1: a reservoir may run out; a claim with c = 0 (or d = 0) splits into x = 0 and x = x' + 1
+MAXCONDS = 2      # with RSPLIT, the most side conditions a claim may carry
 MAXM = 20         # with RSPLIT, the longest middle part allowed
 NEED2 = False     # NEED2=1: accept two-frog parts with a toad reservoir (and the mirror image) as unproved leaves, and list them
 LOOSEFIT = False  # LOOSEFIT=1: Blocking Rule parts may take a linear upper bound that is not exact at small x, y
@@ -177,6 +178,7 @@ def cost(t, kind, b, conds):
     try: return cost1(t, kind, b, conds)
     finally: ACTIVE.discard(key)
 def cost1(t, kind, b, conds):
+    if RSPLIT and len(conds) > MAXCONDS: return (BIG, None)
     if not valid(t): return (BIG, None)
     if conds and not params(t, conds): return (1, ('EMPTY',))
     if not holds(t, kind, b, conds): return (BIG, None)

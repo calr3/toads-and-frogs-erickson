@@ -24,3 +24,10 @@ toad reservoir, and their mirror images, as unproved leaves), `RSPLIT=1` with `M
 (a reservoir may run out: the claim splits into `x = 0` and `x = x′ + 1`), `FAILMAX` in the source
 (how many unplanned claims to list). `gen.py` does not yet turn `RSPLIT` or `LOOSEFIT` plans into
 Lean. See `docs/RESEARCH_NOTES.md` §24.
+
+`tplan3.py` and `gen3.py` (experimental, `docs/RESEARCH_NOTES.md` §25): plans on run lists with
+several symbolic lengths, and their translation to Lean. Example (three empty squares, no hand
+lemmas; writes `Cgt/Sum/Gen/N3.lean`):
+
+    NEED=1 GK=99 MAXC=16 PLANOUT=/tmp/plan3.pkl python3 tplan3.py 'T:x+5 .:3 F:y+5' star 0
+    python3 gen3.py N3 /tmp/plan3.pkl

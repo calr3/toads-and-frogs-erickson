@@ -920,3 +920,45 @@ An attempt at `Tᵃ□⁴Fᵇ = {a − b | a − b}` for `a, b ≥ 6` (open, [T1
   pieces removed, the symbolic finite-state method of [TZ07]. This is the obstacle already met
   for the upper bound of Erickson 7.3 (§22), not a lack of speed. The Lean generator (`gen.py`)
   does not yet emit `RSPLIT` or `LOOSEFIT` plans.
+
+## 25. A planner with several symbolic runs (`tools/sum/tplan3.py`, `gen3.py`, `Cgt/Sum/Strip.lean`)
+
+The successor of §22 and §24, built to get past the obstacle of §24 (a middle toad block that grows
+with the reservoir). Work in progress: four empty squares are not done.
+
+* **Templates.** A position is a run list in which any toad or frog run may have length `v + c`
+  (several variables). Moves are computed on run lists exactly as Lean's `lmovesR` does. Rules, on
+  top of those of §22 (one-step rule, Blocking Rule, library leaves):
+  * XSPLIT: a symbolic run with `c ≤ 1` splits into `v = 0` and `v = v′ + 1` before a move (Lean's
+    `simp` needs `c ≥ 2` to compute the moves);
+  * GEN: a long concrete middle block becomes symbolic, the bound gaining `s·(z − z₀)`;
+  * NORM: `(T, z + c)` is rewritten as `(T, w + 2)` (a stronger claim);
+  * STRIP: a *frozen end* is dropped: a suffix with no empty square that starts with two toads (or
+    is one toad run), or the mirror prefix. Proved in `Cgt/Sum/Strip.lean`
+    (`tf_append_frozen`, `tf_frozen_append`, `VR_le_strip_suffix`, `VR_le_strip_prefix`; kernel
+    only, no `sorry`): such an end never moves and takes part in no move;
+  * IH: a claim may use itself if the position has shrunk on the way, measured by the reservoirs
+    (default) or, with `IHPOT=1`, by a move having been made (induction on `pot`).
+  Plans that use IH are found by the planner but `gen3.py` cannot yet write them as Lean.
+* **Three empty squares, end to end.** `tplan3.py 'T:x+5 .:3 F:y+5' star 0` finds a plan with
+  122 claims and *no hand lemmas* (the plan of §22 needed two), using three reservoir splits.
+  `gen3.py` turns it into `Cgt/Sum/Gen/N3.lean` (1,004 lines), which builds in 6 seconds with no
+  `sorry`: `N3_c122 : VR [(T, x + 5), (E, 3), (F, y + 5)] ≤ {x − y | x − y}`.
+* **The search is large.** That plan took about a million claims, against about 10⁴ for §22;
+  the full four-empty family ran out of memory (15 GB) at about 3 million. Caps were needed on the
+  number of runs, concrete cells (`MAXC`), side conditions (`MAXCONDS`), grid widening (`MAXEXT`)
+  and depth. Greedy choice (`GREEDY=1`) does not help: the cost is in claims that fail.
+* **A bug found on the way.** Side conditions widened the test grid until instances had more than
+  64 cells, beyond the bit masks of `cgtcore.cpp`; the core now aborts on such boards and the
+  planner does not accept claims it cannot check.
+* **Where four empty squares stand.** The first stuck claim of §24 reduces, by a Blocking Rule
+  split and a STRIP, to one two-frog claim: `T^(x+1) ..F.TF ≤ x` (its value is exactly `x` for
+  `x ≥ 1`). Right's answer to the reservoir move is always the slide of the front frog. After that,
+  toads cross the front frog one at a time and pile up in front of the second frog, so *two* middle
+  blocks grow at once (`T^(x+1) . T^(y+2) F . T F T .`, then `... F . TT F T .`, ...). The values
+  are hot games bounded by `x + 2` whatever `y` is, so the claims are right, but the induction must
+  track both blocks together, and the planner does not find it. With such two-frog claims accepted
+  as placeholders (`NEED2=1`) a count of the lemmas a full proof would need is being measured.
+* **What a finish would need.** Either a proof by hand of a small family of two-frog values with a
+  toad reservoir (a two-frog analogue of `Cgt/OneFrog`), used as library leaves, or an induction
+  rule that handles two growing blocks; and `gen3.py` support for IH (induction on `pot`).

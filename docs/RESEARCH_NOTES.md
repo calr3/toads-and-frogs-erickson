@@ -958,7 +958,9 @@ with the reservoir). Work in progress: four empty squares are not done.
   blocks grow at once (`T^(x+1) . T^(y+2) F . T F T .`, then `... F . TT F T .`, ...). The values
   are hot games bounded by `x + 2` whatever `y` is, so the claims are right, but the induction must
   track both blocks together, and the planner does not find it. With such two-frog claims accepted
-  as placeholders (`NEED2=1`) a count of the lemmas a full proof would need is being measured.
+  as placeholders (`NEED2=1`), the full family `Tˣ⁺⁶□⁴Fʸ⁺⁶` still did not finish: 4.8 million claims
+  and 12.5 GB, stopped before running out of memory. So even counting the two-frog lemmas a proof
+  would need is beyond this search; the search itself needs pruning first.
 * **What a finish would need.** Either a proof by hand of a small family of two-frog values with a
   toad reservoir (a two-frog analogue of `Cgt/OneFrog`), used as library leaves, or an induction
   rule that handles two growing blocks; and `gen3.py` support for IH (induction on `pot`).

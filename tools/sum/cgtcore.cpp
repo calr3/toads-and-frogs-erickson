@@ -5,6 +5,7 @@
 #include <cstring>
 #include <unordered_map>
 #include <vector>
+#include <cstdlib>
 typedef uint64_t u64;
 struct Pos { u64 t, f; int L; };
 struct Key { u64 t, f; int32_t L, q; bool operator==(const Key &o) const { return t == o.t && f == o.f && L == o.L && q == o.q; } };
@@ -69,7 +70,7 @@ static bool le_star(const Pos &p, int n) {
   }
   return store(p, 2, n, true);
 }
-static Pos parse(const char *s) { Pos p{0, 0, (int)strlen(s)}; for (int i = 0; i < p.L; i++) { if (s[i] == 'T') p.t |= bit(i); else if (s[i] == 'F') p.f |= bit(i); } return p; }
+static Pos parse(const char *s) { Pos p{0, 0, (int)strlen(s)}; if (p.L > 64) abort(); for (int i = 0; i < p.L; i++) { if (s[i] == 'T') p.t |= bit(i); else if (s[i] == 'F') p.f |= bit(i); } return p; }
 extern "C" {
 int c_le_int(const char *s, int n) { return le_int(parse(s), n); }
 int c_ge_int(const char *s, int n) { return ge_int(parse(s), n); }

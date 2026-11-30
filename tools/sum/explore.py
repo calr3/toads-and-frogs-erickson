@@ -58,11 +58,9 @@ if _os.path.exists(_so) and not _os.environ.get('PURE_PYTHON'):
     for _f in ('c_le_int', 'c_ge_int', 'c_le_star'):
         getattr(_lib, _f).argtypes = [_ct.c_char_p, _ct.c_int]
     py_le_int, py_ge_int, py_le_star = le_int, ge_int, le_star
-    @lru_cache(maxsize=None)
+    # no Python cache: the C++ core keeps its own table
     def le_int(p, n): return bool(_lib.c_le_int(p.encode(), n))
-    @lru_cache(maxsize=None)
     def ge_int(p, n): return bool(_lib.c_ge_int(p.encode(), n))
-    @lru_cache(maxsize=None)
     def le_star(p, n): return bool(_lib.c_le_star(p.encode(), n))
 def ub(p):
     n = -60

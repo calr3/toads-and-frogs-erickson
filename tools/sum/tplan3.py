@@ -30,10 +30,12 @@ GRID = int(os.environ.get('GRID', 3))
 GK = int(os.environ.get('GK', 4))
 MAXV = int(os.environ.get('MAXV', 3))
 MAXR = int(os.environ.get('MAXR', 14))
+MAXEXT = int(os.environ.get('MAXEXT', 6))     # how far side conditions may widen the grid
 MAXDEPTH = int(os.environ.get('MAXDEPTH', 400))
 MAXCONDS = int(os.environ.get('MAXCONDS', 2))
 MAXC = int(os.environ.get('MAXC', 18))     # most concrete cells (constants included) in a template
 NEED = bool(os.environ.get('NEED'))
+GREEDY = bool(os.environ.get('GREEDY'))   # take the first option that works, not the cheapest
 DEBUGIH = bool(os.environ.get('DEBUGIH'))
 BIG = 10**9
 
@@ -66,7 +68,7 @@ def val(e, vals): return sum(a * x for a, x in zip(e[0], vals)) + e[1]
 def shift(e, d): return (e[0], e[1] + d)
 def grid(t, conds):
     n = nvars(t)
-    ext = max([e[1] + 1 for e in conds if any(a < 0 for a in e[0])] + [0])
+    ext = min(MAXEXT, max([e[1] + 1 for e in conds if any(a < 0 for a in e[0])] + [0]))
     pts = [()]
     for i in range(n):
         pts = [p + (x,) for p in pts for x in range(GRID + 1 + ext)]
@@ -74,6 +76,7 @@ def grid(t, conds):
 def holds(t, kind, b, conds):
     for p in grid(t, conds):
         s = inst(t, p); n = val(b, p)
+        if len(s) > 60: return False      # beyond the C++ core (64 cells): not checked, so not accepted
         if not (le_star(s, n) if kind == 'star' else le_int(s, n)): return False
     return True
 
@@ -243,7 +246,9 @@ def solve1(t, kind, b, conds):
                 if ry[0] >= BIG: continue
                 tot = rx[0] + ry[0] + 1
                 if tot < best[0]: best = (tot, ('BR', i, j, rx[1], ry[1]), dmerge(rx[2], ry[2]))
-        if best[0] <= 3: return best
+                if GREEDY: break
+            if GREEDY and best[0] < 40: break
+        if best[0] <= 3 or (GREEDY and best[0] < 40): return best
     # one-step rule (Lean computes the moves only if every symbolic run has c >= 2: split first)
     split = next((i for i, (ch, v, c) in enumerate(t) if v is not None and c <= 1), None)
     if split is not None:
@@ -256,9 +261,10 @@ def solve1(t, kind, b, conds):
         bst = (BIG, None, {})
         r = solve(q, 'int', shift(b, -1) if kind == 'int' else b, conds)
         if r[0] < bst[0]: bst = (r[0], ('direct', q, r[1]), r[2])
-        for rr in rmoves(q):
+        for rr in (rmoves(q) if not (GREEDY and bst[0] < BIG) else []):
             r = solve(rr, kind, b, conds)
             if r[0] < bst[0]: bst = (r[0], ('reply', q, rr, r[1]), r[2])
+            if GREEDY and bst[0] < BIG: break
         if bst[0] >= BIG: total = BIG; break
         total += bst[0]; steps.append(bst[1]); deps = dmerge(deps, bst[2])
     ropt = None
@@ -268,6 +274,7 @@ def solve1(t, kind, b, conds):
             for rr in rmoves(t):
                 r = solve(rr, 'int', b, conds)
                 if r[0] < bb[0]: bb = (r[0], (rr, r[1]), r[2])
+                if GREEDY and bb[0] < BIG: break
             if bb[0] >= BIG: total = BIG
             else: total += bb[0]; ropt = bb[1]; deps = dmerge(deps, bb[2])
         else:
@@ -277,6 +284,7 @@ def solve1(t, kind, b, conds):
                 for rr in rmoves(t):
                     r = solve(rr, 'int', shift(b, 1), c2)
                     if r[0] < bb[0]: bb = (r[0], (rr, r[1]), r[2])
+                    if GREEDY and bb[0] < BIG: break
                 if bb[0] >= BIG: total = BIG
                 else: total += bb[0]; ropt = bb[1]; deps = dmerge(deps, bb[2])
     if total < best[0]: best = (total, ('NODE', steps, ropt), deps)

@@ -84,6 +84,17 @@ class Gen:
                 if w == 'new': args.append(str(z0))
                 elif w is not None and VN[w] not in args: args.append(VN[w])
             return [f'  exact VR_le_zint_mono ({self.cast(child, args)}) (by omega)']
+        if rule == 'STRIP':
+            side, i, child = p[1], p[2], p[3][0]
+            if side == 'R': kept, run, S = t[:i], t[i], t[i+1:]
+            else: kept, run, S = t[i+1:], t[i], t[:i]
+            rest = [VN[w] for _, w, _ in kept if w is not None]
+            lem = 'VR_le_strip_suffix' if side == 'R' else 'VR_le_strip_prefix'
+            h = (f'{lem} (S := {rl(S, VN)}) (k := {ln(run[1], run[2], VN)}) '
+                 f'(by first | (left; omega) | (right; rfl)) (by simp [expand, List.mem_replicate]) '
+                 f'({self.call(child, rest)})')
+            if kind == 'star': return [f'  exact VR_cast ({h}) (by simp) (congrArg starZ (by omega))']
+            return [f'  exact VR_le_zint_mono (VR_cast ({h}) (by simp) rfl) (by omega)']
         if rule == 'NORM':
             i, d, child = p[1], p[2], p[3][0]
             v = t[i][1]
@@ -168,6 +179,7 @@ public import Cgt.Sum.Gen.T3Pure
 public import Cgt.Sum.Gen.T3Dead
 public import Cgt.Sum.Gen.T3Upper
 public import Cgt.Sum.Gen.T3Lower
+public import Cgt.Sum.Strip
 
 @[expose] public section
 

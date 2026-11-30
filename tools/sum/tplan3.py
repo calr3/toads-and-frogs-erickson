@@ -35,6 +35,8 @@ MAXDEPTH = int(os.environ.get('MAXDEPTH', 400))
 MAXCONDS = int(os.environ.get('MAXCONDS', 2))
 MAXC = int(os.environ.get('MAXC', 18))     # most concrete cells (constants included) in a template
 NEED = bool(os.environ.get('NEED'))
+IHPOT = bool(os.environ.get('IHPOT'))   # induction on the size of the position (a move on the way), not on the reservoirs
+NEED2 = bool(os.environ.get('NEED2'))   # accept two-frog claims with a toad reservoir (and mirror) as placeholders
 GREEDY = bool(os.environ.get('GREEDY'))   # take the first option that works, not the cheapest
 DEBUGIH = bool(os.environ.get('DEBUGIH'))
 BIG = 10**9
@@ -132,6 +134,11 @@ def leaf(t, b, conds):
         else:
             if len(names) == 1: return ('T1U', names.pop())
         return ('NEED',) if NEED else None
+    if NEED2:
+        twoF = all(r[1] is None for r in t if r[0] == 'F') and sum(r[2] for r in t if r[0] == 'F') == 2
+        twoT = all(r[1] is None for r in t if r[0] == 'T') and sum(r[2] for r in t if r[0] == 'T') == 2
+        if (twoF and t[0][0] == 'T' and t[0][1] is not None) or (twoT and t[-1][0] == 'F' and t[-1][1] is not None):
+            return ('NEED2',)
     if oneT:
         names = set()
         for p in ps:
@@ -158,6 +165,7 @@ def fit(t):
 
 # ---------------------------------------------------------------- the search
 memo = {}
+stuck = set()     # claims true on the grid with no plan
 cmemo = {}         # results that assume open claims (induction): reused only while still valid
 def dmerge(a, b):
     if not a: return b
@@ -190,11 +198,21 @@ def solve(t, kind, b, conds):
     active[key] = dec[0]
     try: r = solve1(t, kind, b, conds)
     finally: del active[key]
+    if r[0] >= BIG and r[1] != 'FALSE': stuck.add(key)
+    if r[1] == 'FALSE': r = (BIG, None, {})
     deps = {A: v for A, v in r[2].items() if A != key}
     r = (r[0], (key, r[1]) if r[1] is not None else None, deps)
     if not deps or r[0] >= BIG: memo[key] = r
     else: cmemo[key] = r
     return r
+
+def msolve(t, kind, b, conds):
+    """solve after a move: with IHPOT the position has strictly shrunk (pot decreases)."""
+    if not IHPOT: return solve(t, kind, b, conds)
+    dec[0] += 1
+    try: r = solve(t, kind, b, conds)
+    finally: dec[0] -= 1
+    return (r[0], r[1], {A: v + 1 for A, v in r[2].items()}) if r[2] else r
 
 def solve_xsplit(t, kind, b, conds, i):
     ch, v, c = t[i]
@@ -207,7 +225,7 @@ def solve_xsplit(t, kind, b, conds, i):
     tot = 1; deps = {}; out = []
     for j, (u, bu, cu) in enumerate(parts):
         cu = tuple(e for e in cu if not (all(a == 0 for a in e[0]) and e[1] < 0))
-        isend = v in ends(t) and j == 1
+        isend = v in ends(t) and j == 1 and not IHPOT
         if isend: dec[0] += 1
         try: r = solve(u, kind, bu, cu)
         finally:
@@ -217,13 +235,40 @@ def solve_xsplit(t, kind, b, conds, i):
         tot += r[0]; deps = dmerge(deps, rd); out.append(r[1])
     return (tot, ('XSPLIT', i, out), deps)
 
+def strip(t, kind, b, conds):
+    """STRIP: a frozen end can be dropped (Cgt/Sum/Strip.lean). A frozen suffix has no empty
+    square and starts with a toad run that is the whole suffix or has at least two toads; a frozen
+    prefix is its mirror image. Returns (side, index, child claim) or None (longest end first)."""
+    def long2(r): return r[2] >= 2
+    cands = []
+    for i in range(1, len(t)):                       # suffix t[i:], t[i] the toad run
+        if t[i][0] == 'T' and all(r[0] != '.' for r in t[i:]) and (i == len(t) - 1 or long2(t[i])):
+            cands.append(('R', i, t[:i], t[i:])); break
+    for j in range(len(t) - 2, -1, -1):              # prefix t[:j+1], t[j] the frog run
+        if t[j][0] == 'F' and all(r[0] != '.' for r in t[:j+1]) and (j == 0 or long2(t[j])):
+            cands.append(('L', j, t[j+1:], t[:j+1])); break
+    for side, i, u, gone in cands:
+        vs = [r[1] for r in gone if r[1] is not None]
+        if any(e[0][v] for e in conds for v in vs): continue
+        if any(b[0][v] < 0 or (kind == 'star' and b[0][v] != 0) for v in vs): continue
+        bu = (tuple(0 if k in vs else x for k, x in enumerate(b[0])), b[1])
+        return side, i, (u, bu, conds)
+    return None
+
 def solve1(t, kind, b, conds):
     if conds and not grid(t, conds): return (1, ('EMPTY',), {})
-    if not holds(t, kind, b, conds): return (BIG, None, {})
+    if not holds(t, kind, b, conds): return (BIG, 'FALSE', {})
+    st = strip(t, kind, b, conds)
+    if st:
+        side, i, (u, bu, cu) = st
+        r = solve(u, kind, bu, cu)
+        return (r[0] + 1, ('STRIP', side, i, r[1]), r[2]) if r[0] < BIG else (BIG, None, {})
+    if conds and not grid(t, conds): return (1, ('EMPTY',), {})
+    if not holds(t, kind, b, conds): return (BIG, 'FALSE', {})
     best = (BIG, None, {})
     if kind == 'int':
         lf = leaf(t, b, conds)
-        if lf and lf[0] != 'NEED': return (1, lf, {})
+        if lf and lf[0] not in ('NEED', 'NEED2'): return (1, lf, {})
         if lf: best = (40, lf, {})
         # Blocking Rule at a concrete FF
         for i, (ch, v, c) in enumerate(t):
@@ -259,10 +304,10 @@ def solve1(t, kind, b, conds):
     steps = []; deps = {}
     for q in (lmoves(t) if total < BIG else []):
         bst = (BIG, None, {})
-        r = solve(q, 'int', shift(b, -1) if kind == 'int' else b, conds)
+        r = msolve(q, 'int', shift(b, -1) if kind == 'int' else b, conds)
         if r[0] < bst[0]: bst = (r[0], ('direct', q, r[1]), r[2])
         for rr in (rmoves(q) if not (GREEDY and bst[0] < BIG) else []):
-            r = solve(rr, kind, b, conds)
+            r = msolve(rr, kind, b, conds)
             if r[0] < bst[0]: bst = (r[0], ('reply', q, rr, r[1]), r[2])
             if GREEDY and bst[0] < BIG: break
         if bst[0] >= BIG: total = BIG; break
@@ -272,7 +317,7 @@ def solve1(t, kind, b, conds):
         if kind == 'star':
             bb = (BIG, None, {})
             for rr in rmoves(t):
-                r = solve(rr, 'int', b, conds)
+                r = msolve(rr, 'int', b, conds)
                 if r[0] < bb[0]: bb = (r[0], (rr, r[1]), r[2])
                 if GREEDY and bb[0] < BIG: break
             if bb[0] >= BIG: total = BIG
@@ -282,7 +327,7 @@ def solve1(t, kind, b, conds):
             if grid(t, c2):
                 bb = (BIG, None, {})
                 for rr in rmoves(t):
-                    r = solve(rr, 'int', shift(b, 1), c2)
+                    r = msolve(rr, 'int', shift(b, 1), c2)
                     if r[0] < bb[0]: bb = (r[0], (rr, r[1]), r[2])
                     if GREEDY and bb[0] < BIG: break
                 if bb[0] >= BIG: total = BIG
@@ -318,6 +363,7 @@ def children(p):
     """The (key, plan) children of a plan."""
     if p[0] == 'XSPLIT': return list(p[2])
     if p[0] in ('GEN', 'NORM'): return [p[3]]
+    if p[0] == 'STRIP': return [p[3]]
     if p[0] == 'BR': return [p[3], p[4]]
     if p[0] == 'NODE':
         out = [st[-1] for st in p[1]]
@@ -351,6 +397,10 @@ def main():
     b = (co, k)
     r = solve(t, kind, b, ())
     print('calls', stats['calls'], 'cost', r[0] if r[0] < BIG else 'NO PLAN')
+    if r[0] >= BIG:
+        sz = lambda k: (sum(c for _, _, c in k[0]) + nvars(k[0]), len(k[0]))
+        print('smallest stuck claims (true on the grid, no plan):')
+        for k in sorted(stuck, key=sz)[:int(os.environ.get('SHOWSTUCK', 30))]: print('  ', show(k))
     if r[0] < BIG:
         pickle.dump(r[1], open(os.environ.get('PLANOUT', '/tmp/t3/plan3.pkl'), 'wb'))
         seen = {}; kinds = {}
@@ -363,7 +413,7 @@ def main():
         walk(r[1])
         print('claims', len(seen), kinds)
         for key, p in seen.items():
-            if p[0] in ('NEED', 'GEN', 'NORM'): print('  ', p[0], show(key))
+            if p[0] in ('NEED', 'NEED2', 'GEN', 'NORM'): print('  ', p[0], show(key))
 
 if __name__ == '__main__':
     import threading

@@ -32,6 +32,7 @@ MAXV = int(os.environ.get('MAXV', 3))
 MAXR = int(os.environ.get('MAXR', 14))
 MAXC = int(os.environ.get('MAXC', 18))     # most concrete cells (constants included) in a template
 NEED = bool(os.environ.get('NEED'))
+DEBUGIH = bool(os.environ.get('DEBUGIH'))
 BIG = 10**9
 
 # ---------------------------------------------------------------- templates
@@ -152,6 +153,13 @@ def fit(t):
 
 # ---------------------------------------------------------------- the search
 memo = {}
+cmemo = {}         # results that assume open claims (induction): reused only while still valid
+def dmerge(a, b):
+    if not a: return b
+    if not b: return a
+    d = dict(a)
+    for k, v in b.items(): d[k] = min(v, d.get(k, v))
+    return d
 active = {}          # claim -> number of end-variable decreases on the path when it was entered
 dec = [0]
 stats = {'calls': 0}
@@ -162,18 +170,25 @@ def solve(t, kind, b, conds):
     t, b, conds = canon(t, b, conds)
     key = (t, kind, b, conds)
     if key in memo: return memo[key]
+    if key in cmemo:
+        r = cmemo[key]
+        if all(A in active and dec[0] - active[A] + rel >= 1 for A, rel in r[2].items()): return r
     if key in active:
-        if dec[0] > active[key]: return (1, (key, ('IH',)), frozenset([key]))
-        return (BIG, None, frozenset())
-    if len(t) > MAXR or nvars(t) > MAXV or sum(c for _, _, c in t) > MAXC: return (BIG, None, frozenset())
+        if dec[0] > active[key]:
+            if DEBUGIH and stats.setdefault('ih', 0) < 8:
+                stats['ih'] += 1; print('IH', show(key), 'dec', active[key], '->', dec[0], 'depth', len(active), file=sys.stderr)
+            return (1, (key, ('IH',)), {key: 0})
+        return (BIG, None, {})
+    if len(t) > MAXR or nvars(t) > MAXV or sum(c for _, _, c in t) > MAXC: return (BIG, None, {})
     stats['calls'] += 1
     if stats['calls'] % 2000 == 0: print('progress', stats['calls'], 'memo', len(memo), 'depth', len(active), file=sys.stderr, flush=True)
     active[key] = dec[0]
     try: r = solve1(t, kind, b, conds)
     finally: del active[key]
-    deps = r[2] - {key}
+    deps = {A: v for A, v in r[2].items() if A != key}
     r = (r[0], (key, r[1]) if r[1] is not None else None, deps)
     if not deps or r[0] >= BIG: memo[key] = r
+    else: cmemo[key] = r
     return r
 
 def solve_xsplit(t, kind, b, conds, i):
@@ -184,7 +199,7 @@ def solve_xsplit(t, kind, b, conds, i):
     t0 = t[:i] + ((ch, None, c),) + t[i+1:]
     t1 = t[:i] + ((ch, v, c + 1),) + t[i+1:]
     parts = [(t0, sub0(b), tuple(map(sub0, conds))), (t1, sub1(b), tuple(map(sub1, conds)))]
-    tot = 1; deps = frozenset(); out = []
+    tot = 1; deps = {}; out = []
     for j, (u, bu, cu) in enumerate(parts):
         cu = tuple(e for e in cu if not (all(a == 0 for a in e[0]) and e[1] < 0))
         isend = v in ends(t) and j == 1
@@ -192,18 +207,19 @@ def solve_xsplit(t, kind, b, conds, i):
         try: r = solve(u, kind, bu, cu)
         finally:
             if isend: dec[0] -= 1
-        if r[0] >= BIG: return (BIG, None, frozenset())
-        tot += r[0]; deps |= r[2]; out.append(r[1])
+        if r[0] >= BIG: return (BIG, None, {})
+        rd = {A: v + 1 for A, v in r[2].items()} if isend else r[2]
+        tot += r[0]; deps = dmerge(deps, rd); out.append(r[1])
     return (tot, ('XSPLIT', i, out), deps)
 
 def solve1(t, kind, b, conds):
-    if conds and not grid(t, conds): return (1, ('EMPTY',), frozenset())
-    if not holds(t, kind, b, conds): return (BIG, None, frozenset())
-    best = (BIG, None, frozenset())
+    if conds and not grid(t, conds): return (1, ('EMPTY',), {})
+    if not holds(t, kind, b, conds): return (BIG, None, {})
+    best = (BIG, None, {})
     if kind == 'int':
         lf = leaf(t, b, conds)
-        if lf and lf[0] != 'NEED': return (1, lf, frozenset())
-        if lf: best = (40, lf, frozenset())
+        if lf and lf[0] != 'NEED': return (1, lf, {})
+        if lf: best = (40, lf, {})
         # Blocking Rule at a concrete FF
         for i, (ch, v, c) in enumerate(t):
             if ch != 'F' or v is not None or c < 2: continue
@@ -224,7 +240,7 @@ def solve1(t, kind, b, conds):
                 ry = solve(Yc, 'int', fy, ())
                 if ry[0] >= BIG: continue
                 tot = rx[0] + ry[0] + 1
-                if tot < best[0]: best = (tot, ('BR', i, j, rx[1], ry[1]), rx[2] | ry[2])
+                if tot < best[0]: best = (tot, ('BR', i, j, rx[1], ry[1]), dmerge(rx[2], ry[2]))
         if best[0] <= 3: return best
     # one-step rule (Lean computes the moves only if every symbolic run has c >= 2: split first)
     split = next((i for i, (ch, v, c) in enumerate(t) if v is not None and c <= 1), None)
@@ -233,34 +249,34 @@ def solve1(t, kind, b, conds):
         if r[0] < best[0]: best = r
         total = BIG
     else: total = 1
-    steps = []; deps = frozenset()
+    steps = []; deps = {}
     for q in (lmoves(t) if total < BIG else []):
-        bst = (BIG, None, frozenset())
+        bst = (BIG, None, {})
         r = solve(q, 'int', shift(b, -1) if kind == 'int' else b, conds)
         if r[0] < bst[0]: bst = (r[0], ('direct', q, r[1]), r[2])
         for rr in rmoves(q):
             r = solve(rr, kind, b, conds)
             if r[0] < bst[0]: bst = (r[0], ('reply', q, rr, r[1]), r[2])
         if bst[0] >= BIG: total = BIG; break
-        total += bst[0]; steps.append(bst[1]); deps |= bst[2]
+        total += bst[0]; steps.append(bst[1]); deps = dmerge(deps, bst[2])
     ropt = None
     if total < BIG:
         if kind == 'star':
-            bb = (BIG, None, frozenset())
+            bb = (BIG, None, {})
             for rr in rmoves(t):
                 r = solve(rr, 'int', b, conds)
                 if r[0] < bb[0]: bb = (r[0], (rr, r[1]), r[2])
             if bb[0] >= BIG: total = BIG
-            else: total += bb[0]; ropt = bb[1]; deps |= bb[2]
+            else: total += bb[0]; ropt = bb[1]; deps = dmerge(deps, bb[2])
         else:
             c2 = tuple(sorted(set(conds + (b,))))
             if grid(t, c2):
-                bb = (BIG, None, frozenset())
+                bb = (BIG, None, {})
                 for rr in rmoves(t):
                     r = solve(rr, 'int', shift(b, 1), c2)
                     if r[0] < bb[0]: bb = (r[0], (rr, r[1]), r[2])
                 if bb[0] >= BIG: total = BIG
-                else: total += bb[0]; ropt = bb[1]; deps |= bb[2]
+                else: total += bb[0]; ropt = bb[1]; deps = dmerge(deps, bb[2])
     if total < best[0]: best = (total, ('NODE', steps, ropt), deps)
     if split is not None: total = BIG
     if best[0] < BIG or kind != 'int': return best

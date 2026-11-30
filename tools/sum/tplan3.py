@@ -30,6 +30,7 @@ GRID = int(os.environ.get('GRID', 3))
 GK = int(os.environ.get('GK', 4))
 MAXV = int(os.environ.get('MAXV', 3))
 MAXR = int(os.environ.get('MAXR', 14))
+MAXCONDS = int(os.environ.get('MAXCONDS', 2))
 MAXC = int(os.environ.get('MAXC', 18))     # most concrete cells (constants included) in a template
 NEED = bool(os.environ.get('NEED'))
 DEBUGIH = bool(os.environ.get('DEBUGIH'))
@@ -179,7 +180,7 @@ def solve(t, kind, b, conds):
                 stats['ih'] += 1; print('IH', show(key), 'dec', active[key], '->', dec[0], 'depth', len(active), file=sys.stderr)
             return (1, (key, ('IH',)), {key: 0})
         return (BIG, None, {})
-    if len(t) > MAXR or nvars(t) > MAXV or sum(c for _, _, c in t) > MAXC: return (BIG, None, {})
+    if len(t) > MAXR or nvars(t) > MAXV or sum(c for _, _, c in t) > MAXC or len(conds) > MAXCONDS: return (BIG, None, {})
     stats['calls'] += 1
     if stats['calls'] % 2000 == 0: print('progress', stats['calls'], 'memo', len(memo), 'depth', len(active), file=sys.stderr, flush=True)
     active[key] = dec[0]
